@@ -1,0 +1,95 @@
+[gd_scene load_steps=10 format=3 uid="uid://c88c81bbt0krk"]
+
+[ext_resource type="Script" path="res://scripts/star.gd" id="1_rwnjc"]
+[ext_resource type="Texture2D" uid="uid://biya8qisl1in7" path="res://images/star.png" id="1_yntwc"]
+[ext_resource type="Texture2D" uid="uid://ditle15p7pngj" path="res://images/lights/yellow light.png" id="2_3vppn"]
+[ext_resource type="Texture2D" uid="uid://clpbhw886dfft" path="res://images/particales/star.png" id="4_g44e0"]
+
+[sub_resource type="Gradient" id="Gradient_rxhy0"]
+colors = PackedColorArray(0.881937, 0.881937, 0.881937, 1, 1, 1, 1, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_su2of"]
+
+[sub_resource type="Animation" id="Animation_fu4bg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointLight2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_i1xuq"]
+resource_name = "light"
+loop_mode = 1
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointLight2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(0.5, 0.5, 2),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.8, 0.8), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t1wlb"]
+_data = {
+"RESET": SubResource("Animation_fu4bg"),
+"light": SubResource("Animation_i1xuq")
+}
+
+[node name="star" type="Area2D"]
+texture_filter = 2
+position = Vector2(336, 208)
+script = ExtResource("1_rwnjc")
+metadata/_edit_group_ = true
+
+[node name="image" type="Sprite2D" parent="."]
+texture = ExtResource("1_yntwc")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="image"]
+amount = 4
+texture = ExtResource("4_g44e0")
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 12.0
+initial_velocity_max = 20.0
+angular_velocity_min = -100.0
+angular_velocity_max = 100.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.8
+scale_amount_max = 1.2
+color_ramp = SubResource("Gradient_rxhy0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("CircleShape2D_su2of")
+
+[node name="light" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_t1wlb")
+}
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+visible = false
+z_index = 500
+z_as_relative = false
+texture_filter = 1
+color = Color(1, 1, 0, 1)
+energy = 0.2
+texture = ExtResource("2_3vppn")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

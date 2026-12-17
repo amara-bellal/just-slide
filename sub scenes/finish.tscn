@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://cvq6bn803pola"]
+
+[ext_resource type="Texture2D" uid="uid://fwtwlmd8xrak" path="res://images/finish.png" id="1_bto8i"]
+[ext_resource type="Script" path="res://scripts/finish.gd" id="2_oxp7r"]
+
+[node name="Finish" type="Sprite2D"]
+z_index = 4096
+z_as_relative = false
+texture_filter = 2
+position = Vector2(-784, 336)
+scale = Vector2(3, 2.874)
+texture = ExtResource("1_bto8i")
+script = ExtResource("2_oxp7r")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

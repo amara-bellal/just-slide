@@ -1,0 +1,138 @@
+[gd_scene load_steps=24 format=3 uid="uid://cc0pia76g1h31"]
+
+[ext_resource type="Script" path="res://scripts/move.gd" id="1_77ovj"]
+[ext_resource type="Texture2D" uid="uid://dobr7fd5s53qk" path="res://images/danger/12.png" id="2_ly5bw"]
+[ext_resource type="Shader" path="res://shaders/glitter.gdshader" id="2_xlsvt"]
+[ext_resource type="Texture2D" uid="uid://bxbdy41iunlei" path="res://images/danger/1.png" id="3_mib8v"]
+[ext_resource type="Texture2D" uid="uid://dfmdxheop2tsm" path="res://images/danger/2.png" id="4_un0uc"]
+[ext_resource type="Texture2D" uid="uid://u3i22a8d1xhn" path="res://images/danger/3.png" id="5_3wfnt"]
+[ext_resource type="Texture2D" uid="uid://dmdwe155h6p1" path="res://images/danger/4.png" id="6_nd3h8"]
+[ext_resource type="Texture2D" uid="uid://gp8oo2ydcco1" path="res://images/danger/5.png" id="7_t43wo"]
+[ext_resource type="Texture2D" uid="uid://cu67irqjtx3x2" path="res://images/danger/6.png" id="8_lnf71"]
+[ext_resource type="Texture2D" uid="uid://2h144lmbxpwm" path="res://images/danger/7.png" id="9_5uscn"]
+[ext_resource type="Texture2D" uid="uid://dqaxaafs0uid8" path="res://images/danger/8.png" id="10_7jpdn"]
+[ext_resource type="Texture2D" uid="uid://dgmxe7vdlad1j" path="res://images/danger/9.png" id="11_y403h"]
+[ext_resource type="Texture2D" uid="uid://dwyk0ivxvo3ng" path="res://images/danger/10.png" id="12_mga72"]
+[ext_resource type="Texture2D" uid="uid://mdma74v6i3a7" path="res://images/danger/11.png" id="13_kiwx0"]
+[ext_resource type="Script" path="res://scripts/ray.gd" id="14_1jowx"]
+[ext_resource type="Script" path="res://scripts/ray_2.gd" id="15_drbnc"]
+[ext_resource type="Script" path="res://scripts/ray_3.gd" id="16_ay5qd"]
+[ext_resource type="AudioStream" uid="uid://8as4vbpnvsni" path="res://sounds/mixkit-metallic-sword-strike-2160.wav" id="17_u6v6a"]
+[ext_resource type="Script" path="res://scripts/ray_4.gd" id="18_7xuq6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ib186"]
+shader = ExtResource("2_xlsvt")
+shader_parameter/size = 0.2
+shader_parameter/speed = 0.2
+shader_parameter/delay = 20.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_81dwr"]
+animations = [{
+"frames": [{
+"duration": 200.0,
+"texture": ExtResource("2_ly5bw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_mib8v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_un0uc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_3wfnt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_nd3h8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_t43wo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_lnf71")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_5uscn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_7jpdn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_y403h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_mga72")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_kiwx0")
+}],
+"loop": true,
+"name": &"glitter",
+"speed": 50.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qnqnu"]
+size = Vector2(32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_85rbb"]
+radius = 5.38516
+
+[node name="crusher" type="CharacterBody2D" groups=["crusher", "danger", "objet"]]
+position = Vector2(752, 400)
+collision_layer = 74
+collision_mask = 12
+script = ExtResource("1_77ovj")
+
+[node name="image" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+material = SubResource("ShaderMaterial_ib186")
+sprite_frames = SubResource("SpriteFrames_81dwr")
+animation = &"glitter"
+frame_progress = 0.486517
+
+[node name="shape" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("RectangleShape2D_qnqnu")
+debug_color = Color(0.38155, 0.603054, 0.321036, 0.42)
+
+[node name="ray" type="RayCast2D" parent="."]
+visible = false
+target_position = Vector2(32, 0)
+collision_mask = 12
+script = ExtResource("14_1jowx")
+
+[node name="ray2" type="RayCast2D" parent="."]
+visible = false
+position = Vector2(32, 0)
+target_position = Vector2(0, 32)
+collision_mask = 12
+script = ExtResource("15_drbnc")
+
+[node name="collide" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("17_u6v6a")
+pitch_scale = 2.48
+
+[node name="point" type="Area2D" parent="."]
+visible = false
+collision_layer = 74
+collision_mask = 12
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="point"]
+shape = SubResource("CircleShape2D_85rbb")
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="ray4" type="RayCast2D" parent="."]
+visible = false
+target_position = Vector2(32, 0)
+collision_mask = 32
+script = ExtResource("18_7xuq6")
+
+[node name="ray3" type="RayCast2D" parent="."]
+visible = false
+position = Vector2(32, 0)
+target_position = Vector2(32, 0)
+collision_mask = 12
+script = ExtResource("16_ay5qd")
+
+[connection signal="body_entered" from="point" to="." method="_on_point_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

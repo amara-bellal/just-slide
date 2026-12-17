@@ -1,0 +1,149 @@
+[gd_scene load_steps=26 format=3 uid="uid://cl2v7m0f1v5rr"]
+
+[ext_resource type="Script" path="res://scripts/rock.gd" id="1_slpja"]
+[ext_resource type="Texture2D" uid="uid://bcvt43jqst688" path="res://images/rock/1.png" id="2_c7ufl"]
+[ext_resource type="Texture2D" uid="uid://csopcb71gifbv" path="res://images/rock/2.png" id="3_kdjoh"]
+[ext_resource type="Texture2D" uid="uid://dxauotarhp1xg" path="res://images/rock/3.png" id="4_6o42g"]
+[ext_resource type="Texture2D" uid="uid://dthm2udogmktg" path="res://images/rock/4.png" id="5_yaquw"]
+[ext_resource type="Texture2D" uid="uid://b3lijaor8pyie" path="res://images/rock/5.png" id="6_qbjjx"]
+[ext_resource type="Texture2D" uid="uid://b1rvmtx0wknlq" path="res://images/rock/6.png" id="7_yy0bi"]
+[ext_resource type="Texture2D" uid="uid://clutn4gc6pxkw" path="res://images/rock/7.png" id="8_ki5oh"]
+[ext_resource type="Texture2D" uid="uid://b5nupptcef6qr" path="res://images/rock/8.png" id="9_1v2pd"]
+[ext_resource type="Texture2D" uid="uid://qpia1b7fpj3u" path="res://images/rock/9.png" id="10_id4gh"]
+[ext_resource type="Texture2D" uid="uid://bcs2lg1n6x2qg" path="res://images/rock/10.png" id="11_4uor2"]
+[ext_resource type="Texture2D" uid="uid://dh2i5hu10rg80" path="res://images/rock/11.png" id="12_s13mr"]
+[ext_resource type="Texture2D" uid="uid://d4mros5s32fkt" path="res://images/rock/12.png" id="13_cr84b"]
+[ext_resource type="Texture2D" uid="uid://cdoab81gkgw00" path="res://images/rock/13.png" id="14_d7nla"]
+[ext_resource type="Texture2D" uid="uid://4x20gqeff0lw" path="res://images/rock/14.png" id="15_fnrpc"]
+[ext_resource type="Texture2D" uid="uid://bmt406fuokfrv" path="res://images/rock/15.png" id="16_c2mst"]
+[ext_resource type="Texture2D" uid="uid://cit3sbecg42ij" path="res://images/rock/16.png" id="17_nbl68"]
+[ext_resource type="Texture2D" uid="uid://bj0cqaxt3hgi4" path="res://images/rock/17.png" id="18_qe64i"]
+[ext_resource type="Texture2D" uid="uid://brgu2ftvla8qa" path="res://images/rock/18.png" id="19_l3eqd"]
+[ext_resource type="AudioStream" uid="uid://bhtuwi2ped0x4" path="res://sounds/rock.mp3" id="20_hkrcx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ovjeb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_c7ufl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_kdjoh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6o42g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_yaquw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_qbjjx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_yy0bi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ki5oh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_1v2pd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_id4gh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_4uor2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_s13mr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_cr84b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_d7nla")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_fnrpc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_c2mst")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_nbl68")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_qe64i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_l3eqd")
+}],
+"loop": false,
+"name": &"spake",
+"speed": 30.0
+}]
+
+[sub_resource type="Animation" id="Animation_3niig"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_voayy"]
+resource_name = "damage"
+length = 0.2
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.15, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(2, 0), Vector2(-2, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h6c07"]
+_data = {
+"RESET": SubResource("Animation_3niig"),
+"damage": SubResource("Animation_voayy")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bh1hx"]
+size = Vector2(32, 32)
+
+[node name="rock" type="StaticBody2D" groups=["rock"]]
+position = Vector2(336, 240)
+collision_layer = 4095
+script = ExtResource("1_slpja")
+metadata/_edit_group_ = true
+
+[node name="image" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ovjeb")
+animation = &"spake"
+
+[node name="spake" type="AnimationPlayer" parent="image"]
+libraries = {
+"": SubResource("AnimationLibrary_h6c07")
+}
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("RectangleShape2D_bh1hx")
+
+[node name="rock" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("20_hkrcx")
+volume_db = 2.0

@@ -1,0 +1,102 @@
+[gd_scene load_steps=15 format=3 uid="uid://diqho2l60wwtt"]
+
+[ext_resource type="Script" path="res://scripts/move.gd" id="1_v4iau"]
+[ext_resource type="Script" path="res://scripts/ray.gd" id="2_cqsqd"]
+[ext_resource type="Texture2D" uid="uid://4fftvuw8fnoa" path="res://images/objets/damage player/green/1.png" id="2_kgvmx"]
+[ext_resource type="Texture2D" uid="uid://c58rc5sqj1rt8" path="res://images/objets/damage player/green/2.png" id="3_x5u3e"]
+[ext_resource type="Texture2D" uid="uid://c1mbdourpm178" path="res://images/objets/damage player/green/3.png" id="4_8n4uh"]
+[ext_resource type="Script" path="res://scripts/ray_2.gd" id="4_482f4"]
+[ext_resource type="AudioStream" uid="uid://btg5rylplvhin" path="res://sounds/box colliding.wav" id="4_hbqac"]
+[ext_resource type="Script" path="res://scripts/ray_3.gd" id="5_kby5c"]
+[ext_resource type="Texture2D" uid="uid://ceqe1g07wju7p" path="res://images/objets/damage player/green/4.png" id="5_uy1ka"]
+[ext_resource type="AudioStream" uid="uid://dohykktvlrbu" path="res://sounds/mixkit-small-wood-plank-pile-drop-3141.wav" id="10_avh6l"]
+[ext_resource type="Script" path="res://scripts/ray_4.gd" id="11_6uuxm"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_08pl2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_kgvmx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_x5u3e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_8n4uh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_uy1ka")
+}],
+"loop": false,
+"name": &"crash",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v83oj"]
+size = Vector2(32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gvstr"]
+radius = 5.38516
+
+[node name="green" type="CharacterBody2D" groups=["can be damage", "green", "objet", "player"]]
+collision_layer = 67
+collision_mask = 5
+script = ExtResource("1_v4iau")
+
+[node name="image" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_08pl2")
+animation = &"crash"
+
+[node name="shape" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("RectangleShape2D_v83oj")
+debug_color = Color(0.38155, 0.603054, 0.321036, 0.42)
+
+[node name="ray" type="RayCast2D" parent="."]
+visible = false
+target_position = Vector2(32, 0)
+collision_mask = 5
+script = ExtResource("2_cqsqd")
+
+[node name="ray2" type="RayCast2D" parent="."]
+visible = false
+position = Vector2(32, 0)
+target_position = Vector2(0, 32)
+collision_mask = 5
+script = ExtResource("4_482f4")
+
+[node name="collide" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_hbqac")
+
+[node name="point" type="Area2D" parent="."]
+visible = false
+collision_layer = 67
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="point"]
+shape = SubResource("CircleShape2D_gvstr")
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="crash" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_avh6l")
+pitch_scale = 3.0
+
+[node name="ray4" type="RayCast2D" parent="."]
+visible = false
+target_position = Vector2(32, 0)
+collision_mask = 32
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("11_6uuxm")
+
+[node name="ray3" type="RayCast2D" parent="."]
+visible = false
+position = Vector2(32, 0)
+target_position = Vector2(32, 0)
+collision_mask = 5
+script = ExtResource("5_kby5c")
+
+[connection signal="area_entered" from="point" to="." method="_on_point_area_entered"]
+[connection signal="body_entered" from="point" to="." method="_on_point_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

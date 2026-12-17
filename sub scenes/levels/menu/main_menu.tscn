@@ -1,0 +1,1097 @@
+[gd_scene load_steps=51 format=4 uid="uid://doqoxti1dmyqq"]
+
+[ext_resource type="Texture2D" uid="uid://dxlmyr24pkkek" path="res://images/menu/background.png" id="1_6dd6g"]
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_kfl05"]
+[ext_resource type="Texture2D" uid="uid://dj6vgtmvtwpss" path="res://images/menu/levels button.png" id="2_0tcyu"]
+[ext_resource type="Texture2D" uid="uid://c3iilql36qaf" path="res://images/menu/plane of button not pressed.png" id="2_k0vhg"]
+[ext_resource type="Texture2D" uid="uid://b2ikg067k2nu0" path="res://images/menu/plane of button.png" id="3_j0r0j"]
+[ext_resource type="Texture2D" uid="uid://dhr6rnpx7aoq2" path="res://images/menu/plane of button hover.png" id="4_c21r2"]
+[ext_resource type="FontFile" uid="uid://c4qstdnbhhx8y" path="res://fonts/PixelAE-Regular.ttf" id="6_g84g5"]
+[ext_resource type="Texture2D" uid="uid://dq6wlc6akgkd2" path="res://images/menu/setting button.png" id="7_a3ds8"]
+[ext_resource type="Texture2D" uid="uid://dhn03w7a0lq6o" path="res://images/menu/quit button.png" id="8_pqkjm"]
+[ext_resource type="Texture2D" uid="uid://b02wo81y4kxju" path="res://images/menu/crited button.png" id="10_2olff"]
+[ext_resource type="Texture2D" uid="uid://dxed4cc7ncoh2" path="res://images/objets/player.png" id="10_har6f"]
+[ext_resource type="AudioStream" uid="uid://c0nv7k51c6ybt" path="res://sounds/click.mp3" id="12_p5x6f"]
+[ext_resource type="Texture2D" uid="uid://ba2avhg300cgl" path="res://images/menu/square text.png" id="13_bl587"]
+[ext_resource type="Texture2D" uid="uid://cqjc35vvuo7ny" path="res://images/menu/back button.png" id="14_fdfvt"]
+[ext_resource type="Texture2D" uid="uid://ccxfqudl1qbru" path="res://images/menu/square text 2.png" id="15_8goq3"]
+[ext_resource type="Texture2D" uid="uid://hqljnic45jy8" path="res://images/menu/agree button.png" id="16_cfttp"]
+[ext_resource type="Texture2D" uid="uid://dqda73jj4wum3" path="res://images/menu/skip button.png" id="17_wd7na"]
+[ext_resource type="Texture2D" uid="uid://cqwq8itfx7me" path="res://images/menu/checkbox selected.png" id="18_mihyq"]
+[ext_resource type="Texture2D" uid="uid://bfa4ytk887db3" path="res://images/menu/slider mouse.png" id="18_p785j"]
+[ext_resource type="Texture2D" uid="uid://bg0wg3l1uni7b" path="res://images/menu/slider mouse hover.png" id="19_bl7mt"]
+[ext_resource type="Texture2D" uid="uid://c581qu08qamhd" path="res://images/menu/checkbox not selected.png" id="19_ds185"]
+[ext_resource type="Texture2D" uid="uid://c8pqipe4emelg" path="res://images/menu/slider mouse pressed.png" id="20_vrnyr"]
+[ext_resource type="Texture2D" uid="uid://caksobb3frxfy" path="res://images/menu/apply change setting button.png" id="20_xd7x4"]
+[ext_resource type="Texture2D" uid="uid://2dap62h8weje" path="res://images/menu/remove data.png" id="21_m1tg6"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c2ykv"]
+texture = ExtResource("1_6dd6g")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_ql5uh"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_c2ykv")
+
+[sub_resource type="LabelSettings" id="LabelSettings_2ak3o"]
+font = ExtResource("6_g84g5")
+font_size = 30
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vhvrb"]
+font = ExtResource("6_g84g5")
+font_size = 120
+outline_size = 50
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_jc7ia"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.6, 0.6)]
+}
+
+[sub_resource type="Animation" id="Animation_7hbhx"]
+resource_name = "visible"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.1, 0.1),
+"update": 0,
+"values": [Vector2(0.8, 0.1), Vector2(0.8, 0.8)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dolxf"]
+_data = {
+"RESET": SubResource("Animation_jc7ia"),
+"visible": SubResource("Animation_7hbhx")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_70g8a"]
+font = ExtResource("6_g84g5")
+font_size = 90
+outline_size = 50
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sjd4l"]
+line_spacing = 12.0
+font = ExtResource("6_g84g5")
+font_size = 30
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lxp01"]
+font = ExtResource("6_g84g5")
+font_size = 90
+outline_size = 50
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lh5cc"]
+font = ExtResource("6_g84g5")
+font_size = 30
+font_color = Color(0, 1, 0, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3tqks"]
+font = ExtResource("6_g84g5")
+font_size = 50
+font_color = Color(1, 0, 0, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_yuhh5"]
+font = ExtResource("6_g84g5")
+font_size = 80
+outline_size = 50
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7kfj7"]
+bg_color = Color(0.0235294, 0.376471, 0.294118, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.0468977, 0.19945, 0.107066, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+expand_margin_left = 6.0
+expand_margin_top = 6.0
+expand_margin_right = 6.0
+expand_margin_bottom = 6.0
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0bewm"]
+bg_color = Color(0, 0, 0.235294, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5tugi"]
+bg_color = Color(0, 0.258824, 0.752941, 1)
+border_color = Color(0, 0, 0.278431, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="LabelSettings" id="LabelSettings_khe1f"]
+font = ExtResource("6_g84g5")
+font_size = 30
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_l2fcc"]
+font = ExtResource("6_g84g5")
+font_size = 30
+font_color = Color(1, 1, 0.168627, 1)
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_e6ea6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.8, 0.8)]
+}
+
+[sub_resource type="Animation" id="Animation_g17k0"]
+resource_name = "visible"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.1, 0.1),
+"update": 0,
+"values": [Vector2(0.8, 0.1), Vector2(0.8, 0.8)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lemu3"]
+_data = {
+"RESET": SubResource("Animation_e6ea6"),
+"visible": SubResource("Animation_g17k0")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_k5i5a"]
+font = ExtResource("6_g84g5")
+font_size = 28
+font_color = Color(0, 1, 0, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_73up3"]
+font = ExtResource("6_g84g5")
+font_size = 23
+font_color = Color(1, 0, 0, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vnkcg"]
+font = ExtResource("6_g84g5")
+font_size = 40
+outline_size = 50
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_u35dl"]
+font = ExtResource("6_g84g5")
+font_size = 40
+font_color = Color(1, 0, 0, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_t6vji"]
+font = ExtResource("6_g84g5")
+font_size = 40
+font_color = Color(0, 1, 0, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[node name="menu" type="Node2D"]
+script = ExtResource("1_kfl05")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+position = Vector2(-20, -15.343)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAABAAgAAAAAAAAAAAABAAkAAAAAAAAAAAABAAoAAAAAAAAAAAACAAAAAAAAAAAAAAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAACAAMAAAAAAAAAAAACAAQAAAAAAAAAAAACAAUAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAACAAkAAAAAAAAAAAACAAoAAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAADAAQAAAAAAAAAAAADAAUAAAAAAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAADAAkAAAAAAAAAAAADAAoAAAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAAAAAAEAAkAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAAAAAAAAAAAAAAFAAEAAAAAAAAAAAAFAAIAAAAAAAAAAAAFAAMAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAFAAgAAAAAAAAAAAAFAAkAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAAAAAAAAAAAAAAGAAEAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAGAAkAAAAAAAAAAAAGAAoAAAAAAAAAAAAHAAAAAAAAAAAAAAAHAAEAAAAAAAAAAAAHAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAQAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAHAAkAAAAAAAAAAAAHAAoAAAAAAAAAAAAIAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAAAAAAAAAIAAkAAAAAAAAAAAAIAAoAAAAAAAAAAAAJAAAAAAAAAAAAAAAJAAEAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAAAAAAAAAJAAgAAAAAAAAAAAAJAAkAAAAAAAAAAAAJAAoAAAAAAAAAAAAKAAAAAAAAAAAAAAAKAAEAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAQAAAAAAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAAKAAkAAAAAAAAAAAAKAAoAAAAAAAAAAAALAAAAAAAAAAAAAAALAAEAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAALAAQAAAAAAAAAAAALAAUAAAAAAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAALAAgAAAAAAAAAAAALAAkAAAAAAAAAAAALAAoAAAAAAAAAAAAMAAAAAAAAAAAAAAAMAAEAAAAAAAAAAAAMAAIAAAAAAAAAAAAMAAMAAAAAAAAAAAAMAAQAAAAAAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAAAAAAAAAMAAkAAAAAAAAAAAAMAAoAAAAAAAAAAAANAAAAAAAAAAAAAAANAAEAAAAAAAAAAAANAAIAAAAAAAAAAAANAAMAAAAAAAAAAAANAAQAAAAAAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAAAAAAAAANAAgAAAAAAAAAAAANAAkAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAAAAAAAAAAAAAAOAAEAAAAAAAAAAAAOAAIAAAAAAAAAAAAOAAMAAAAAAAAAAAAOAAQAAAAAAAAAAAAOAAUAAAAAAAAAAAAOAAYAAAAAAAAAAAAOAAcAAAAAAAAAAAAOAAgAAAAAAAAAAAAOAAkAAAAAAAAAAAAOAAoAAAAAAAAAAAAPAAAAAAAAAAAAAAAPAAEAAAAAAAAAAAAPAAIAAAAAAAAAAAAPAAMAAAAAAAAAAAAPAAQAAAAAAAAAAAAPAAUAAAAAAAAAAAAPAAYAAAAAAAAAAAAPAAcAAAAAAAAAAAAPAAgAAAAAAAAAAAAPAAkAAAAAAAAAAAAPAAoAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAEAAAAAAAAAAAAQAAIAAAAAAAAAAAAQAAMAAAAAAAAAAAAQAAQAAAAAAAAAAAAQAAUAAAAAAAAAAAAQAAYAAAAAAAAAAAAQAAcAAAAAAAAAAAAQAAgAAAAAAAAAAAAQAAkAAAAAAAAAAAAQAAoAAAAAAAAAAAARAAAAAAAAAAAAAAARAAEAAAAAAAAAAAARAAIAAAAAAAAAAAARAAMAAAAAAAAAAAARAAQAAAAAAAAAAAARAAUAAAAAAAAAAAARAAYAAAAAAAAAAAARAAcAAAAAAAAAAAARAAgAAAAAAAAAAAARAAkAAAAAAAAAAAARAAoAAAAAAAAAAAASAAAAAAAAAAAAAAASAAEAAAAAAAAAAAASAAIAAAAAAAAAAAASAAMAAAAAAAAAAAASAAQAAAAAAAAAAAASAAUAAAAAAAAAAAASAAYAAAAAAAAAAAASAAcAAAAAAAAAAAASAAgAAAAAAAAAAAASAAkAAAAAAAAAAAASAAoAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_ql5uh")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
+
+[node name="main menu" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="levels" type="TextureButton" parent="main menu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 2.9
+anchor_top = 10.425
+anchor_right = 2.9
+anchor_bottom = 10.425
+offset_left = 50.0
+offset_top = -161.0
+offset_right = 300.0
+offset_bottom = -76.0
+grow_vertical = 2
+texture_normal = ExtResource("2_k0vhg")
+texture_pressed = ExtResource("3_j0r0j")
+texture_hover = ExtResource("4_c21r2")
+texture_disabled = ExtResource("2_k0vhg")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="main menu/levels"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 17.0
+offset_top = -25.0
+offset_right = 67.0
+offset_bottom = 25.0
+grow_vertical = 2
+texture = ExtResource("2_0tcyu")
+
+[node name="Label" type="Label" parent="main menu/levels"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -22.0
+offset_right = 88.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "المراحل"
+label_settings = SubResource("LabelSettings_2ak3o")
+
+[node name="settings" type="TextureButton" parent="main menu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 2.9
+anchor_top = 12.85
+anchor_right = 7.9
+anchor_bottom = 13.725
+offset_left = 45.0
+offset_top = -169.0
+offset_right = 95.0
+offset_bottom = -119.0
+grow_vertical = 2
+texture_normal = ExtResource("2_k0vhg")
+texture_pressed = ExtResource("3_j0r0j")
+texture_hover = ExtResource("4_c21r2")
+texture_disabled = ExtResource("2_k0vhg")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="main menu/settings"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 17.0
+offset_top = -25.0
+offset_right = 67.0
+offset_bottom = 25.0
+grow_vertical = 2
+texture = ExtResource("7_a3ds8")
+
+[node name="Label" type="Label" parent="main menu/settings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.649
+anchor_bottom = 0.593
+offset_left = -23.0
+offset_top = -21.5
+offset_right = 44.75
+offset_bottom = 16.595
+grow_horizontal = 0
+grow_vertical = 2
+text = "الإعدادات"
+label_settings = SubResource("LabelSettings_2ak3o")
+horizontal_alignment = 2
+
+[node name="crited" type="TextureButton" parent="main menu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 2.95
+anchor_top = 15.375
+anchor_right = 7.95
+anchor_bottom = 16.25
+offset_left = 67.0
+offset_top = -169.0
+offset_right = 117.0
+offset_bottom = -119.0
+grow_vertical = 2
+texture_normal = ExtResource("2_k0vhg")
+texture_pressed = ExtResource("3_j0r0j")
+texture_hover = ExtResource("4_c21r2")
+texture_disabled = ExtResource("2_k0vhg")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="main menu/crited"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 17.0
+offset_top = -25.0
+offset_right = 67.0
+offset_bottom = 25.0
+grow_vertical = 2
+texture = ExtResource("10_2olff")
+
+[node name="Label" type="Label" parent="main menu/crited"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -24.5
+offset_right = 110.0
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "مطور اللعبة"
+label_settings = SubResource("LabelSettings_2ak3o")
+
+[node name="quit" type="TextureButton" parent="main menu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 2.95
+anchor_top = 15.375
+anchor_right = 7.95
+anchor_bottom = 16.25
+offset_left = 59.0
+offset_top = -73.0
+offset_right = 109.0
+offset_bottom = -23.0
+grow_vertical = 2
+texture_normal = ExtResource("2_k0vhg")
+texture_pressed = ExtResource("3_j0r0j")
+texture_hover = ExtResource("4_c21r2")
+texture_disabled = ExtResource("2_k0vhg")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="main menu/quit"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 17.0
+offset_top = -25.0
+offset_right = 67.0
+offset_bottom = 25.0
+grow_vertical = 2
+texture = ExtResource("8_pqkjm")
+
+[node name="Label" type="Label" parent="main menu/quit"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -29.0
+offset_right = 88.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "خروج"
+label_settings = SubResource("LabelSettings_2ak3o")
+
+[node name="title" type="Label" parent="."]
+offset_left = 127.0
+offset_top = 68.0
+offset_right = 679.0
+offset_bottom = 248.0
+text = "تزحلق فقط"
+label_settings = SubResource("LabelSettings_vhvrb")
+
+[node name="slogan" type="Sprite2D" parent="."]
+position = Vector2(897, 429)
+scale = Vector2(8, 8)
+texture = ExtResource("10_har6f")
+
+[node name="credit" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -21.0
+offset_top = -55.0
+offset_right = 19.0
+offset_bottom = -15.0
+
+[node name="Panel" type="Panel" parent="credit"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 1239.0
+offset_bottom = 775.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="visible" type="AnimationPlayer" parent="credit"]
+libraries = {
+"": SubResource("AnimationLibrary_dolxf")
+}
+
+[node name="TextureRect" type="TextureRect" parent="credit"]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 95.0
+offset_right = 1198.0
+offset_bottom = 795.0
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("13_bl587")
+
+[node name="Label" type="Label" parent="credit/TextureRect"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -196.5
+offset_top = 97.5
+offset_right = 196.5
+offset_bottom = 187.3
+grow_horizontal = 2
+text = "مطور اللعبة"
+label_settings = SubResource("LabelSettings_70g8a")
+
+[node name="Label2" type="Label" parent="credit/TextureRect"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 100.0
+offset_top = -467.0
+offset_right = -100.0
+offset_bottom = -189.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "كتابة الأكواد و الرسم و إنشاء المراحل تمت من قبل مطور ألعاب 
+جزائري عمارة بلال ، أما الأصوات فقد تم العثور عليها من مصادر
+خارجية"
+label_settings = SubResource("LabelSettings_sjd4l")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="back" type="TextureButton" parent="credit/TextureRect"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 2.95
+anchor_top = 15.375
+anchor_right = 7.95
+anchor_bottom = 16.25
+offset_left = -2570.0
+offset_top = -10241.3
+offset_right = -7320.0
+offset_bottom = -10768.8
+grow_vertical = 2
+texture_normal = ExtResource("2_k0vhg")
+texture_pressed = ExtResource("3_j0r0j")
+texture_hover = ExtResource("4_c21r2")
+texture_disabled = ExtResource("2_k0vhg")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="credit/TextureRect/back"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 17.0
+offset_top = -27.5
+offset_right = 67.0
+offset_bottom = 22.5
+grow_vertical = 2
+texture = ExtResource("14_fdfvt")
+
+[node name="Label" type="Label" parent="credit/TextureRect/back"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -29.0
+offset_right = 88.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "الرجوع"
+label_settings = SubResource("LabelSettings_2ak3o")
+
+[node name="quit agree" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -21.0
+offset_top = -55.0
+offset_right = 19.0
+offset_bottom = -15.0
+
+[node name="Panel" type="Panel" parent="quit agree"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 1581.0
+offset_bottom = 964.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="visible" type="AnimationPlayer" parent="quit agree"]
+libraries = {
+"": SubResource("AnimationLibrary_dolxf")
+}
+
+[node name="TextureRect" type="TextureRect" parent="quit agree"]
+layout_mode = 0
+offset_left = 199.0
+offset_top = 173.0
+offset_right = 1212.0
+offset_bottom = 873.0
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("15_8goq3")
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="quit agree/TextureRect"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.04
+anchor_bottom = 0.033
+offset_left = 85.4167
+offset_top = 102.083
+offset_right = 854.897
+offset_bottom = 288.983
+text = "هل حقا تريد الخروج ؟"
+label_settings = SubResource("LabelSettings_lxp01")
+horizontal_alignment = 1
+
+[node name="yes" type="TextureButton" parent="quit agree/TextureRect"]
+self_modulate = Color(0, 1, 0, 1)
+layout_mode = 1
+anchors_preset = -1
+offset_left = 540.0
+offset_top = 323.333
+offset_right = 790.0
+offset_bottom = 408.333
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("2_k0vhg")
+texture_pressed = ExtResource("3_j0r0j")
+texture_hover = ExtResource("4_c21r2")
+texture_disabled = ExtResource("2_k0vhg")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="quit agree/TextureRect/yes"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 35.0
+offset_top = -27.5
+offset_right = 85.0
+offset_bottom = 22.5
+grow_vertical = 2
+texture = ExtResource("16_cfttp")
+
+[node name="Label" type="Label" parent="quit agree/TextureRect/yes"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 15.3335
+offset_top = -25.6667
+offset_right = 116.333
+offset_bottom = 23.3333
+grow_horizontal = 2
+grow_vertical = 2
+text = "نعم"
+label_settings = SubResource("LabelSettings_lh5cc")
+
+[node name="no" type="TextureButton" parent="quit agree/TextureRect"]
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 1
+anchors_preset = -1
+offset_left = 105.0
+offset_top = 323.333
+offset_right = 355.0
+offset_bottom = 408.333
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("2_k0vhg")
+texture_pressed = ExtResource("3_j0r0j")
+texture_hover = ExtResource("4_c21r2")
+texture_disabled = ExtResource("2_k0vhg")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="quit agree/TextureRect/no"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 26.6666
+offset_top = -27.5
+offset_right = 76.6666
+offset_bottom = 22.5
+grow_vertical = 2
+texture = ExtResource("17_wd7na")
+
+[node name="Label" type="Label" parent="quit agree/TextureRect/no"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 23.6667
+offset_top = -35.3333
+offset_right = 124.667
+offset_bottom = 39.6667
+grow_horizontal = 2
+grow_vertical = 2
+text = "لا
+"
+label_settings = SubResource("LabelSettings_3tqks")
+
+[node name="setting" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="setting"]
+layout_mode = 0
+offset_left = -78.0
+offset_top = -32.0
+offset_right = 1319.0
+offset_bottom = 713.0
+
+[node name="TextureRect" type="TextureRect" parent="setting"]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 40.0
+offset_right = 1178.0
+offset_bottom = 740.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("13_bl587")
+
+[node name="Label" type="Label" parent="setting/TextureRect"]
+layout_mode = 0
+offset_left = 321.25
+offset_top = 73.75
+offset_right = 667.25
+offset_bottom = 208.75
+text = "الإعدادات"
+label_settings = SubResource("LabelSettings_yuhh5")
+horizontal_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="setting/TextureRect"]
+layout_mode = 0
+offset_left = 701.0
+offset_top = 239.0
+offset_right = 1156.0
+offset_bottom = 259.0
+scale = Vector2(-1, 1)
+theme_override_icons/grabber = ExtResource("18_p785j")
+theme_override_icons/grabber_highlight = ExtResource("19_bl7mt")
+theme_override_icons/grabber_disabled = ExtResource("20_vrnyr")
+theme_override_styles/slider = SubResource("StyleBoxFlat_7kfj7")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_0bewm")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_5tugi")
+min_value = -45.0
+max_value = 0.0
+step = 0.5
+
+[node name="value" type="Label" parent="setting/TextureRect/HSlider"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 36.0
+offset_top = -45.75
+offset_right = 104.0
+offset_bottom = -0.75
+grow_horizontal = 2
+scale = Vector2(-1, 1)
+label_settings = SubResource("LabelSettings_khe1f")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="setting/TextureRect"]
+layout_mode = 0
+offset_left = 676.25
+offset_top = 208.75
+offset_right = 971.25
+offset_bottom = 283.75
+text = "مستوى الصوت"
+label_settings = SubResource("LabelSettings_l2fcc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="sound" type="CheckBox" parent="setting/TextureRect"]
+layout_mode = 0
+offset_left = 138.75
+offset_top = 208.75
+offset_right = 196.75
+offset_bottom = 266.75
+scale = Vector2(1.2, 1.2)
+focus_mode = 0
+theme_override_icons/checked = ExtResource("18_mihyq")
+theme_override_icons/unchecked = ExtResource("19_ds185")
+
+[node name="visible" type="AnimationPlayer" parent="setting/TextureRect"]
+libraries = {
+"": SubResource("AnimationLibrary_lemu3")
+}
+
+[node name="back" type="TextureButton" parent="setting/TextureRect"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 2.95
+anchor_top = 15.375
+anchor_right = 7.95
+anchor_bottom = 16.25
+offset_left = -2857.5
+offset_top = -10255.0
+offset_right = -7607.5
+offset_bottom = -10782.5
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("2_k0vhg")
+texture_pressed = ExtResource("3_j0r0j")
+texture_hover = ExtResource("4_c21r2")
+texture_disabled = ExtResource("2_k0vhg")
+metadata/_edit_group_ = true
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="setting/TextureRect/back"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 17.0
+offset_top = -27.5
+offset_right = 67.0
+offset_bottom = 22.5
+grow_vertical = 2
+texture = ExtResource("14_fdfvt")
+
+[node name="Label" type="Label" parent="setting/TextureRect/back"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -29.0
+offset_right = 88.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "الرجوع"
+label_settings = SubResource("LabelSettings_2ak3o")
+
+[node name="save" type="TextureButton" parent="setting/TextureRect"]
+self_modulate = Color(0, 1, 0, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 2.95
+anchor_top = 15.375
+anchor_right = 7.95
+anchor_bottom = 16.25
+offset_left = -2427.5
+offset_top = -10255.0
+offset_right = -7177.5
+offset_bottom = -10782.5
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("2_k0vhg")
+texture_pressed = ExtResource("3_j0r0j")
+texture_hover = ExtResource("4_c21r2")
+texture_disabled = ExtResource("2_k0vhg")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="setting/TextureRect/save"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 17.0
+offset_top = -27.5
+offset_right = 67.0
+offset_bottom = 22.5
+grow_vertical = 2
+texture = ExtResource("20_xd7x4")
+
+[node name="Label" type="Label" parent="setting/TextureRect/save"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -41.0
+offset_top = -21.5
+offset_right = 116.0
+offset_bottom = 27.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "حفظ التغييرات"
+label_settings = SubResource("LabelSettings_k5i5a")
+
+[node name="remove data" type="TextureButton" parent="setting/TextureRect"]
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 2.95
+anchor_top = 15.375
+anchor_right = 7.95
+anchor_bottom = 16.25
+offset_left = -2625.0
+offset_top = -10422.5
+offset_right = -7375.0
+offset_bottom = -10950.0
+grow_vertical = 2
+scale = Vector2(1.3, 1.3)
+texture_normal = ExtResource("2_k0vhg")
+texture_pressed = ExtResource("3_j0r0j")
+texture_hover = ExtResource("4_c21r2")
+texture_disabled = ExtResource("2_k0vhg")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="setting/TextureRect/remove data"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 17.0
+offset_top = -27.5
+offset_right = 67.0
+offset_bottom = 22.5
+grow_vertical = 2
+texture = ExtResource("21_m1tg6")
+
+[node name="Label" type="Label" parent="setting/TextureRect/remove data"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.8846
+offset_top = -19.5769
+offset_right = 116.115
+offset_bottom = 29.4231
+grow_horizontal = 2
+grow_vertical = 2
+text = "حذف بيانات اللعبة"
+label_settings = SubResource("LabelSettings_73up3")
+horizontal_alignment = 1
+
+[node name="remove agree" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -21.0
+offset_top = -55.0
+offset_right = 19.0
+offset_bottom = -15.0
+
+[node name="Panel" type="Panel" parent="remove agree"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 1581.0
+offset_bottom = 964.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="visible" type="AnimationPlayer" parent="remove agree"]
+libraries = {
+"": SubResource("AnimationLibrary_dolxf")
+}
+
+[node name="TextureRect" type="TextureRect" parent="remove agree"]
+layout_mode = 0
+offset_left = 199.0
+offset_top = 173.0
+offset_right = 1212.0
+offset_bottom = 873.0
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("15_8goq3")
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="remove agree/TextureRect"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.04
+anchor_bottom = 0.033
+offset_left = 103.75
+offset_top = 102.083
+offset_right = 873.23
+offset_bottom = 288.983
+text = "هل أنت متأكد من حذف بيانات اللعبة ، ستعيد اللعبة 
+من البداية و لن تتمكن من استرجاع البيانات؟"
+label_settings = SubResource("LabelSettings_vnkcg")
+horizontal_alignment = 1
+
+[node name="agree" type="TextureButton" parent="remove agree/TextureRect"]
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 1
+anchors_preset = -1
+offset_left = 540.0
+offset_top = 323.333
+offset_right = 790.0
+offset_bottom = 408.333
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("2_k0vhg")
+texture_pressed = ExtResource("3_j0r0j")
+texture_hover = ExtResource("4_c21r2")
+texture_disabled = ExtResource("2_k0vhg")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="remove agree/TextureRect/agree"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 35.0
+offset_top = -27.5
+offset_right = 85.0
+offset_bottom = 22.5
+grow_vertical = 2
+texture = ExtResource("21_m1tg6")
+
+[node name="Label" type="Label" parent="remove agree/TextureRect/agree"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 0.889038
+offset_top = -30.0556
+offset_right = 101.889
+offset_bottom = 29.9444
+grow_horizontal = 2
+grow_vertical = 2
+text = "حذف"
+label_settings = SubResource("LabelSettings_u35dl")
+
+[node name="skip" type="TextureButton" parent="remove agree/TextureRect"]
+self_modulate = Color(0, 1, 0, 1)
+layout_mode = 1
+anchors_preset = -1
+offset_left = 105.0
+offset_top = 323.333
+offset_right = 355.0
+offset_bottom = 408.333
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("2_k0vhg")
+texture_pressed = ExtResource("3_j0r0j")
+texture_hover = ExtResource("4_c21r2")
+texture_disabled = ExtResource("2_k0vhg")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="remove agree/TextureRect/skip"]
+modulate = Color(0, 0.752941, 0, 1)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 26.6666
+offset_top = -27.5
+offset_right = 76.6666
+offset_bottom = 22.5
+grow_vertical = 2
+texture = ExtResource("14_fdfvt")
+
+[node name="Label" type="Label" parent="remove agree/TextureRect/skip"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9.99983
+offset_top = -36.4444
+offset_right = 105.0
+offset_bottom = 38.5556
+grow_horizontal = 2
+grow_vertical = 2
+text = "تراجع"
+label_settings = SubResource("LabelSettings_t6vji")
+
+[node name="Click" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("12_p5x6f")
+volume_db = 6.0
+
+[connection signal="pressed" from="main menu/levels" to="." method="_on_levels_pressed"]
+[connection signal="pressed" from="main menu/settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="main menu/crited" to="." method="_on_crited_pressed"]
+[connection signal="pressed" from="main menu/quit" to="." method="when_i_quit_from_this_game"]
+[connection signal="pressed" from="credit/TextureRect/back" to="." method="_on_back_from_credit_of_game_pressed"]
+[connection signal="pressed" from="quit agree/TextureRect/yes" to="." method="_yes_pressed"]
+[connection signal="pressed" from="quit agree/TextureRect/no" to="." method="_no_pressed"]
+[connection signal="pressed" from="setting/TextureRect/back" to="." method="_on_back_from_credit_of_game_pressed"]
+[connection signal="pressed" from="setting/TextureRect/save" to="." method="_on_save_pressed"]
+[connection signal="pressed" from="setting/TextureRect/remove data" to="." method="_on_remove_data_pressed"]
+[connection signal="pressed" from="remove agree/TextureRect/agree" to="." method="_on_agree_remove_pressed"]
+[connection signal="pressed" from="remove agree/TextureRect/skip" to="." method="_on_skip_remove_pressed"]

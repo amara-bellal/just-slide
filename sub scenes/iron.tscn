@@ -1,0 +1,67 @@
+[gd_scene load_steps=10 format=3 uid="uid://c80imdbghwkxp"]
+
+[ext_resource type="Script" path="res://scripts/move.gd" id="1_ikyqu"]
+[ext_resource type="Texture2D" uid="uid://r2ap25wii4vy" path="res://images/objets/iron.png" id="2_qwico"]
+[ext_resource type="Script" path="res://scripts/ray.gd" id="3_wlj3h"]
+[ext_resource type="Script" path="res://scripts/ray_2.gd" id="4_apa3v"]
+[ext_resource type="Script" path="res://scripts/ray_3.gd" id="5_flmja"]
+[ext_resource type="AudioStream" uid="uid://8as4vbpnvsni" path="res://sounds/mixkit-metallic-sword-strike-2160.wav" id="6_cuxw5"]
+[ext_resource type="Script" path="res://scripts/ray_4.gd" id="7_s0wb2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b8cvn"]
+size = Vector2(32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0aw4m"]
+radius = 5.38516
+
+[node name="iron" type="CharacterBody2D" groups=["danger", "iron", "objet"]]
+position = Vector2(208, 176)
+collision_layer = 71
+collision_mask = 7
+script = ExtResource("1_ikyqu")
+metadata/_edit_group_ = true
+
+[node name="image" type="Sprite2D" parent="."]
+texture = ExtResource("2_qwico")
+
+[node name="shape" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("RectangleShape2D_b8cvn")
+debug_color = Color(0.38155, 0.603054, 0.321036, 0.42)
+
+[node name="ray" type="RayCast2D" parent="."]
+visible = false
+target_position = Vector2(32, 0)
+collision_mask = 7
+script = ExtResource("3_wlj3h")
+
+[node name="ray2" type="RayCast2D" parent="."]
+visible = false
+position = Vector2(32, 0)
+target_position = Vector2(0, 32)
+collision_mask = 7
+script = ExtResource("4_apa3v")
+
+[node name="collide" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_cuxw5")
+
+[node name="point" type="Area2D" parent="."]
+visible = false
+collision_layer = 71
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="point"]
+shape = SubResource("CircleShape2D_0aw4m")
+
+[node name="ray4" type="RayCast2D" parent="."]
+visible = false
+target_position = Vector2(32, 0)
+collision_mask = 32
+script = ExtResource("7_s0wb2")
+
+[node name="ray3" type="RayCast2D" parent="."]
+visible = false
+position = Vector2(32, 0)
+target_position = Vector2(32, 0)
+collision_mask = 7
+script = ExtResource("5_flmja")

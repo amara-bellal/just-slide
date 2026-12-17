@@ -1,0 +1,141 @@
+[gd_scene load_steps=12 format=3 uid="uid://bfaiq2d87awiy"]
+
+[ext_resource type="Script" path="res://scripts/opposite.gd" id="1_3ch7y"]
+[ext_resource type="Texture2D" uid="uid://c5podkyjqccae" path="res://images/opposite way/1.png" id="2_nyvwh"]
+[ext_resource type="Texture2D" uid="uid://bqmotibr13upc" path="res://images/opposite way/2.png" id="3_qd7d6"]
+[ext_resource type="Texture2D" uid="uid://cg81netnp7d1o" path="res://images/opposite way/3.png" id="4_krchc"]
+[ext_resource type="Texture2D" uid="uid://foxenu58dmjt" path="res://images/opposite way/4.png" id="5_02yst"]
+[ext_resource type="Texture2D" uid="uid://fx1vpwm15ve4" path="res://images/opposite way/signal/signal.png" id="6_3i4iu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j26c6"]
+animations = [{
+"frames": [{
+"duration": 8.0,
+"texture": ExtResource("2_nyvwh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_qd7d6")
+}, {
+"duration": 8.0,
+"texture": ExtResource("4_krchc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_02yst")
+}],
+"loop": true,
+"name": &"light",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_023ah"]
+radius = 6.08276
+
+[sub_resource type="Animation" id="Animation_uegup"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2.5, 2.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_rd5p7"]
+resource_name = "show"
+length = 0.5
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.8, 1.8)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(2, 2),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vit1g"]
+_data = {
+"RESET": SubResource("Animation_uegup"),
+"show": SubResource("Animation_rd5p7")
+}
+
+[node name="opposite" type="Area2D" groups=["opposite"]]
+position = Vector2(208, 208)
+collision_layer = 255
+collision_mask = 31
+script = ExtResource("1_3ch7y")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_j26c6")
+animation = &"light"
+frame_progress = 0.671038
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("CircleShape2D_023ah")
+
+[node name="signal" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0)
+z_index = 400
+z_as_relative = false
+texture_filter = 2
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("6_3i4iu")
+
+[node name="show" type="AnimationPlayer" parent="signal"]
+libraries = {
+"": SubResource("AnimationLibrary_vit1g")
+}
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="animation_finished" from="signal/show" to="." method="_on_show_animation_finished"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

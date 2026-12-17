@@ -1,0 +1,1390 @@
+[gd_scene load_steps=57 format=3 uid="uid://cqwaak57uevyv"]
+
+[ext_resource type="Texture2D" uid="uid://dmj5yx8wb8f0h" path="res://images/menu/number moves.png" id="1_5nrc1"]
+[ext_resource type="Script" path="res://scripts/play_menu.gd" id="1_7cmg6"]
+[ext_resource type="FontFile" uid="uid://c4qstdnbhhx8y" path="res://fonts/PixelAE-Regular.ttf" id="2_akx72"]
+[ext_resource type="Texture2D" uid="uid://b17wvus18w8as" path="res://images/menu/play normal button.png" id="2_fyl4x"]
+[ext_resource type="Texture2D" uid="uid://b0usqm2ypvp2b" path="res://images/menu/play pressed button.png" id="3_rcsgv"]
+[ext_resource type="Texture2D" uid="uid://ckdg4vrls3kxo" path="res://images/menu/play hover button.png" id="4_4bqjh"]
+[ext_resource type="Texture2D" uid="uid://dq6wlc6akgkd2" path="res://images/menu/setting button.png" id="6_s2tr8"]
+[ext_resource type="Texture2D" uid="uid://dj6vgtmvtwpss" path="res://images/menu/levels button.png" id="7_e4pp7"]
+[ext_resource type="Texture2D" uid="uid://cdb3ywqw3fiy" path="res://images/menu/home button.png" id="8_fbqkd"]
+[ext_resource type="Texture2D" uid="uid://dfrw51j6s16wo" path="res://images/menu/restart button.png" id="9_aloj3"]
+[ext_resource type="AudioStream" uid="uid://c0nv7k51c6ybt" path="res://sounds/click.mp3" id="11_e3ym1"]
+[ext_resource type="Texture2D" uid="uid://ofe5ixkd1bmj" path="res://images/menu/solution button.png" id="12_c4yea"]
+[ext_resource type="Texture2D" uid="uid://ba2avhg300cgl" path="res://images/menu/square text.png" id="12_sogrd"]
+[ext_resource type="Texture2D" uid="uid://bfa4ytk887db3" path="res://images/menu/slider mouse.png" id="13_obmpq"]
+[ext_resource type="Texture2D" uid="uid://bg0wg3l1uni7b" path="res://images/menu/slider mouse hover.png" id="14_gedjw"]
+[ext_resource type="Texture2D" uid="uid://c8pqipe4emelg" path="res://images/menu/slider mouse pressed.png" id="15_cf6bk"]
+[ext_resource type="Texture2D" uid="uid://cqwq8itfx7me" path="res://images/menu/checkbox selected.png" id="16_bggy5"]
+[ext_resource type="Texture2D" uid="uid://c581qu08qamhd" path="res://images/menu/checkbox not selected.png" id="17_wf16b"]
+[ext_resource type="Texture2D" uid="uid://c3iilql36qaf" path="res://images/menu/plane of button not pressed.png" id="18_srghn"]
+[ext_resource type="Texture2D" uid="uid://b2ikg067k2nu0" path="res://images/menu/plane of button.png" id="19_mn5b8"]
+[ext_resource type="Texture2D" uid="uid://dhr6rnpx7aoq2" path="res://images/menu/plane of button hover.png" id="20_ori07"]
+[ext_resource type="Texture2D" uid="uid://cqjc35vvuo7ny" path="res://images/menu/back button.png" id="21_gy12t"]
+[ext_resource type="Texture2D" uid="uid://caksobb3frxfy" path="res://images/menu/apply change setting button.png" id="22_v3v8j"]
+[ext_resource type="Texture2D" uid="uid://biya8qisl1in7" path="res://images/star.png" id="23_vq4ff"]
+[ext_resource type="Texture2D" uid="uid://vy23e8awvn0y" path="res://images/star level/star lost.png" id="24_4aplg"]
+[ext_resource type="Texture2D" uid="uid://ilibtev6sh5b" path="res://images/star level/star collected.png" id="25_pot5i"]
+[ext_resource type="Texture2D" uid="uid://bagxniwl0q3vr" path="res://images/menu/next level.png" id="26_wbku3"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_0hmc4"]
+font = ExtResource("2_akx72")
+font_size = 35
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_uftdj"]
+font = ExtResource("2_akx72")
+font_size = 28
+font_color = Color(0.893186, 0.780402, 1.15514e-06, 1)
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_i728h"]
+font = ExtResource("2_akx72")
+font_size = 28
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_jg5x8"]
+font = ExtResource("2_akx72")
+font_size = 25
+font_color = Color(0.0278296, 0.994914, 0.271451, 1)
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_ebmm8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_latg4"]
+resource_name = "red light"
+length = 0.15
+loop_mode = 2
+step = 0.015
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0746269, 0.149254),
+"transitions": PackedFloat32Array(0, 0, 0),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.194376, 0.144153, 1), Color(1, 0.194376, 0.144153, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rm8my"]
+_data = {
+"RESET": SubResource("Animation_ebmm8"),
+"red light": SubResource("Animation_latg4")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_e0q80"]
+font = ExtResource("2_akx72")
+font_size = 80
+outline_size = 50
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c6qud"]
+bg_color = Color(0.0235294, 0.376471, 0.294118, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.0468977, 0.19945, 0.107066, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+expand_margin_left = 6.0
+expand_margin_top = 6.0
+expand_margin_right = 6.0
+expand_margin_bottom = 6.0
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yitpf"]
+bg_color = Color(0, 0, 0.235294, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tsvbw"]
+bg_color = Color(0, 0.258824, 0.752941, 1)
+border_color = Color(0, 0, 0.278431, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="LabelSettings" id="LabelSettings_ipmqo"]
+font = ExtResource("2_akx72")
+font_size = 30
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_d7jc0"]
+font = ExtResource("2_akx72")
+font_size = 30
+font_color = Color(1, 1, 0.168627, 1)
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_e6ea6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.8, 0.8)]
+}
+
+[sub_resource type="Animation" id="Animation_g17k0"]
+resource_name = "visible"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.1, 0.1),
+"update": 0,
+"values": [Vector2(0.8, 0.1), Vector2(0.8, 0.8)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lemu3"]
+_data = {
+"RESET": SubResource("Animation_e6ea6"),
+"visible": SubResource("Animation_g17k0")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_ln65u"]
+font = ExtResource("2_akx72")
+font_size = 30
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hdiq7"]
+font = ExtResource("2_akx72")
+font_size = 28
+font_color = Color(0, 1, 0, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_8tjkg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(178, 40)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_cmb0b"]
+resource_name = "enter"
+length = 1.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.5),
+"transitions": PackedFloat32Array(0.4, 0.4, 0.4),
+"update": 0,
+"values": [Vector2(-1000, 40), Vector2(-1000, 40), Vector2(178, 40)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_i5yhg"]
+resource_name = "out"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.4, 0.4),
+"update": 0,
+"values": [Vector2(178, 40), Vector2(1300, 40)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wnem4"]
+_data = {
+"RESET": SubResource("Animation_8tjkg"),
+"enter": SubResource("Animation_cmb0b"),
+"out": SubResource("Animation_i5yhg")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_dn5o1"]
+font = ExtResource("2_akx72")
+font_size = 80
+font_color = Color(0.687954, 0.687954, 0, 1)
+outline_size = 20
+outline_color = Color(0.310433, 0.310433, 0, 1)
+shadow_size = 20
+shadow_color = Color(0.24315, 0.241774, 0, 1)
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_giswp"]
+font = ExtResource("2_akx72")
+font_size = 35
+font_color = Color(0.920995, 0.920995, 0.920995, 1)
+outline_size = 20
+outline_color = Color(0.230315, 0.230315, 0.230315, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_861yq"]
+font = ExtResource("2_akx72")
+font_size = 35
+font_color = Color(0.856056, 0.388902, 8.47101e-06, 1)
+outline_size = 15
+outline_color = Color(0.256204, 0.15634, 0.10154, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2brgc"]
+font = ExtResource("2_akx72")
+font_size = 45
+font_color = Color(0.00784314, 0.623529, 0, 1)
+outline_size = 20
+outline_color = Color(0.0181164, 0.220223, 4.81308e-08, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4l3kr"]
+font = ExtResource("2_akx72")
+font_size = 70
+font_color = Color(0.92, 0.35788, 0.0552, 1)
+outline_size = 20
+outline_color = Color(0.47, 0.180167, 0, 1)
+shadow_size = 20
+shadow_color = Color(0.53, 0.2915, 0, 1)
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lehkt"]
+font = ExtResource("2_akx72")
+font_size = 55
+font_color = Color(1, 1, 0.337255, 1)
+outline_size = 50
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_87dyt"]
+font = ExtResource("2_akx72")
+font_size = 120
+font_color = Color(1, 1, 0.0431373, 1)
+outline_size = 50
+outline_color = Color(0, 0, 0, 1)
+
+[node name="play menu" type="Control"]
+z_index = 600
+z_as_relative = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+script = ExtResource("1_7cmg6")
+
+[node name="list" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = -117.0
+offset_right = 150.0
+offset_bottom = 83.0
+grow_horizontal = 2
+texture = ExtResource("1_5nrc1")
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="list"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_top = -79.0
+offset_right = 80.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_0hmc4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="list2" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -232.0
+offset_top = -138.0
+offset_right = 68.0
+offset_bottom = 62.0
+grow_horizontal = 0
+texture = ExtResource("1_5nrc1")
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="list2"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -86.0
+offset_top = -73.0
+offset_right = 72.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_uftdj")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="list3" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1230.0
+offset_top = -138.0
+offset_right = -930.0
+offset_bottom = 62.0
+grow_horizontal = 0
+texture = ExtResource("1_5nrc1")
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="list3"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -14.0
+offset_top = -53.0
+offset_right = 81.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_i728h")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="list3"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 87.0
+offset_top = 144.0
+offset_right = 127.0
+offset_bottom = 184.0
+texture = ExtResource("23_vq4ff")
+
+[node name="list4" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1230.0
+offset_top = -138.0
+offset_right = -930.0
+offset_bottom = 62.0
+grow_horizontal = 0
+texture = ExtResource("1_5nrc1")
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="list4"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -76.5
+offset_top = -53.0
+offset_right = 79.5
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "الأفضل :  45"
+label_settings = SubResource("LabelSettings_jg5x8")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="setting" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 144.0
+offset_top = 14.0
+offset_right = 194.0
+offset_bottom = 69.0
+grow_horizontal = 2
+scale = Vector2(1.3, 1.3)
+pivot_offset = Vector2(25, 28)
+focus_mode = 0
+texture_normal = ExtResource("2_fyl4x")
+texture_pressed = ExtResource("3_rcsgv")
+texture_hover = ExtResource("4_4bqjh")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="setting"]
+layout_mode = 0
+offset_left = 4.66666
+offset_top = 6.0
+offset_right = 54.6667
+offset_bottom = 56.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("6_s2tr8")
+
+[node name="levels" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -196.0
+offset_top = 14.0
+offset_right = -146.0
+offset_bottom = 69.0
+grow_horizontal = 2
+scale = Vector2(1.3, 1.3)
+pivot_offset = Vector2(25, 28)
+texture_normal = ExtResource("2_fyl4x")
+texture_pressed = ExtResource("3_rcsgv")
+texture_hover = ExtResource("4_4bqjh")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="levels"]
+layout_mode = 0
+offset_left = 8.66667
+offset_top = 10.0
+offset_right = 58.6667
+offset_bottom = 60.0
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("7_e4pp7")
+
+[node name="home" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -284.0
+offset_top = 14.0
+offset_right = -234.0
+offset_bottom = 69.0
+grow_horizontal = 2
+scale = Vector2(1.3, 1.3)
+pivot_offset = Vector2(25, 28)
+texture_normal = ExtResource("2_fyl4x")
+texture_pressed = ExtResource("3_rcsgv")
+texture_hover = ExtResource("4_4bqjh")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="home"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 58.0
+offset_bottom = 58.0
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("8_fbqkd")
+
+[node name="restart" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 232.0
+offset_top = 14.0
+offset_right = 282.0
+offset_bottom = 69.0
+grow_horizontal = 2
+scale = Vector2(1.3, 1.3)
+pivot_offset = Vector2(25, 28)
+texture_normal = ExtResource("2_fyl4x")
+texture_pressed = ExtResource("3_rcsgv")
+texture_hover = ExtResource("4_4bqjh")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="restart"]
+layout_mode = 0
+offset_left = 3.99969
+offset_top = 6.0
+offset_right = 53.9997
+offset_bottom = 56.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("9_aloj3")
+
+[node name="light" type="AnimationPlayer" parent="restart/TextureRect"]
+libraries = {
+"": SubResource("AnimationLibrary_rm8my")
+}
+
+[node name="solution" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 317.0
+offset_top = 14.0
+offset_right = 367.0
+offset_bottom = 69.0
+grow_horizontal = 2
+scale = Vector2(1.3, 1.3)
+pivot_offset = Vector2(25, 28)
+texture_normal = ExtResource("2_fyl4x")
+texture_pressed = ExtResource("3_rcsgv")
+texture_hover = ExtResource("4_4bqjh")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="solution"]
+layout_mode = 0
+offset_left = 3.99969
+offset_top = 4.46154
+offset_right = 53.9997
+offset_bottom = 54.4615
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("12_c4yea")
+
+[node name="click" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("11_e3ym1")
+volume_db = 6.0
+
+[node name="setting menu" type="Control" parent="."]
+visible = false
+z_index = 600
+layout_mode = 1
+anchor_left = 0.482639
+anchor_right = 0.517361
+anchor_bottom = 0.0617284
+offset_left = -556.0
+offset_right = -556.0
+grow_horizontal = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="setting menu"]
+layout_mode = 0
+offset_left = -78.0
+offset_top = -32.0
+offset_right = 1319.0
+offset_bottom = 713.0
+
+[node name="TextureRect" type="TextureRect" parent="setting menu"]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 40.0
+offset_right = 1178.0
+offset_bottom = 740.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("12_sogrd")
+
+[node name="Label" type="Label" parent="setting menu/TextureRect"]
+layout_mode = 0
+offset_left = 321.25
+offset_top = 73.75
+offset_right = 667.25
+offset_bottom = 208.75
+text = "الإعدادات"
+label_settings = SubResource("LabelSettings_e0q80")
+horizontal_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="setting menu/TextureRect"]
+layout_mode = 0
+offset_left = 701.0
+offset_top = 291.5
+offset_right = 1156.0
+offset_bottom = 311.5
+scale = Vector2(-1, 1)
+theme_override_icons/grabber = ExtResource("13_obmpq")
+theme_override_icons/grabber_highlight = ExtResource("14_gedjw")
+theme_override_icons/grabber_disabled = ExtResource("15_cf6bk")
+theme_override_styles/slider = SubResource("StyleBoxFlat_c6qud")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_yitpf")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_tsvbw")
+min_value = -45.0
+max_value = 0.0
+step = 0.5
+
+[node name="value" type="Label" parent="setting menu/TextureRect/HSlider"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 36.0
+offset_top = -45.75
+offset_right = 104.0
+offset_bottom = -0.75
+grow_horizontal = 2
+scale = Vector2(-1, 1)
+label_settings = SubResource("LabelSettings_ipmqo")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="setting menu/TextureRect"]
+layout_mode = 0
+offset_left = 676.25
+offset_top = 262.5
+offset_right = 971.25
+offset_bottom = 337.5
+text = "مستوى الصوت"
+label_settings = SubResource("LabelSettings_d7jc0")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="sound" type="CheckBox" parent="setting menu/TextureRect"]
+layout_mode = 0
+offset_left = 138.75
+offset_top = 267.5
+offset_right = 196.75
+offset_bottom = 325.5
+scale = Vector2(1.2, 1.2)
+focus_mode = 0
+theme_override_icons/checked = ExtResource("16_bggy5")
+theme_override_icons/unchecked = ExtResource("17_wf16b")
+
+[node name="visible" type="AnimationPlayer" parent="setting menu/TextureRect"]
+libraries = {
+"": SubResource("AnimationLibrary_lemu3")
+}
+
+[node name="back" type="TextureButton" parent="setting menu/TextureRect"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 2.95
+anchor_top = 15.375
+anchor_right = 7.95
+anchor_bottom = 16.25
+offset_left = -2857.5
+offset_top = -10255.0
+offset_right = -7607.5
+offset_bottom = -10782.5
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("18_srghn")
+texture_pressed = ExtResource("19_mn5b8")
+texture_hover = ExtResource("20_ori07")
+texture_disabled = ExtResource("18_srghn")
+metadata/_edit_group_ = true
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="setting menu/TextureRect/back"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 17.0
+offset_top = -27.5
+offset_right = 67.0
+offset_bottom = 22.5
+grow_vertical = 2
+texture = ExtResource("21_gy12t")
+
+[node name="Label" type="Label" parent="setting menu/TextureRect/back"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -29.0
+offset_right = 88.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "الرجوع"
+label_settings = SubResource("LabelSettings_ln65u")
+
+[node name="save" type="TextureButton" parent="setting menu/TextureRect"]
+self_modulate = Color(0, 1, 0, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 2.95
+anchor_top = 15.375
+anchor_right = 7.95
+anchor_bottom = 16.25
+offset_left = -2427.5
+offset_top = -10255.0
+offset_right = -7177.5
+offset_bottom = -10782.5
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+focus_mode = 0
+texture_normal = ExtResource("18_srghn")
+texture_pressed = ExtResource("19_mn5b8")
+texture_hover = ExtResource("20_ori07")
+texture_disabled = ExtResource("18_srghn")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="setting menu/TextureRect/save"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 17.0
+offset_top = -27.5
+offset_right = 67.0
+offset_bottom = 22.5
+grow_vertical = 2
+texture = ExtResource("22_v3v8j")
+
+[node name="Label" type="Label" parent="setting menu/TextureRect/save"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -41.0
+offset_top = -21.5
+offset_right = 116.0
+offset_bottom = 27.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "حفظ التغييرات"
+label_settings = SubResource("LabelSettings_hdiq7")
+
+[node name="win menu" type="Control" parent="."]
+visible = false
+z_index = 600
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="win menu"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = -57.0
+offset_top = -32.0
+offset_right = 1201.0
+offset_bottom = 673.0
+
+[node name="move" type="AnimationPlayer" parent="win menu"]
+libraries = {
+"": SubResource("AnimationLibrary_wnem4")
+}
+
+[node name="TextureRect" type="TextureRect" parent="win menu"]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 40.0
+offset_right = 1178.0
+offset_bottom = 740.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("12_sogrd")
+
+[node name="Label" type="Label" parent="win menu/TextureRect"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -303.5
+offset_top = 50.0
+offset_right = 303.5
+offset_bottom = 206.0
+grow_horizontal = 2
+text = "المرحلة  5  اكتملت"
+label_settings = SubResource("LabelSettings_dn5o1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="star1" type="Control" parent="win menu/TextureRect"]
+visible = false
+texture_filter = 1
+anchors_preset = 0
+offset_left = -21.25
+offset_right = 18.75
+offset_bottom = 40.0
+
+[node name="mission" type="Label" parent="win menu/TextureRect/star1"]
+layout_mode = 0
+offset_left = 325.0
+offset_top = 246.0
+offset_right = 825.0
+offset_bottom = 314.0
+text = "إكمال المرحلة"
+label_settings = SubResource("LabelSettings_giswp")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="no" type="TextureRect" parent="win menu/TextureRect/star1"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 223.75
+offset_top = 252.5
+offset_right = 273.75
+offset_bottom = 302.5
+texture = ExtResource("24_4aplg")
+
+[node name="yes" type="TextureRect" parent="win menu/TextureRect/star1"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 223.75
+offset_top = 252.5
+offset_right = 273.75
+offset_bottom = 302.5
+texture = ExtResource("25_pot5i")
+
+[node name="star2" type="Control" parent="win menu/TextureRect"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -21.25
+offset_top = 60.0
+offset_right = 18.75
+offset_bottom = 100.0
+
+[node name="mission" type="Label" parent="win menu/TextureRect/star2"]
+layout_mode = 0
+offset_left = 325.0
+offset_top = 246.0
+offset_right = 825.0
+offset_bottom = 314.0
+text = "عدم تجاوز عدد الحركات المحدود"
+label_settings = SubResource("LabelSettings_giswp")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="no" type="TextureRect" parent="win menu/TextureRect/star2"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 223.75
+offset_top = 252.5
+offset_right = 273.75
+offset_bottom = 302.5
+texture = ExtResource("24_4aplg")
+
+[node name="yes" type="TextureRect" parent="win menu/TextureRect/star2"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 223.75
+offset_top = 252.5
+offset_right = 273.75
+offset_bottom = 302.5
+texture = ExtResource("25_pot5i")
+
+[node name="star3" type="Control" parent="win menu/TextureRect"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -21.25
+offset_top = 120.0
+offset_right = 18.75
+offset_bottom = 160.0
+
+[node name="mission" type="Label" parent="win menu/TextureRect/star3"]
+layout_mode = 0
+offset_left = 325.0
+offset_top = 246.0
+offset_right = 825.0
+offset_bottom = 314.0
+text = "جمع كل النجوم"
+label_settings = SubResource("LabelSettings_giswp")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="no" type="TextureRect" parent="win menu/TextureRect/star3"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 223.75
+offset_top = 252.5
+offset_right = 273.75
+offset_bottom = 302.5
+texture = ExtResource("24_4aplg")
+
+[node name="yes" type="TextureRect" parent="win menu/TextureRect/star3"]
+visible = false
+texture_filter = 2
+layout_mode = 0
+offset_left = 223.75
+offset_top = 252.5
+offset_right = 273.75
+offset_bottom = 302.5
+texture = ExtResource("25_pot5i")
+
+[node name="score" type="Label" parent="win menu/TextureRect"]
+visible = false
+layout_mode = 0
+offset_left = 277.0
+offset_top = 210.0
+offset_right = 714.0
+offset_bottom = 330.0
+text = "عدد الحركات  :  45"
+label_settings = SubResource("LabelSettings_861yq")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="best score" type="Label" parent="win menu/TextureRect"]
+visible = false
+layout_mode = 0
+offset_left = 197.5
+offset_top = 330.0
+offset_right = 794.5
+offset_bottom = 450.0
+text = "أفضل عدد حركات  :  33"
+label_settings = SubResource("LabelSettings_2brgc")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="levels" type="TextureButton" parent="win menu/TextureRect"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -101.25
+offset_top = 525.0
+offset_right = -51.25
+offset_bottom = 580.0
+grow_horizontal = 2
+scale = Vector2(2.5, 2.5)
+pivot_offset = Vector2(25, 28)
+texture_normal = ExtResource("2_fyl4x")
+texture_pressed = ExtResource("3_rcsgv")
+texture_hover = ExtResource("4_4bqjh")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="win menu/TextureRect/levels"]
+layout_mode = 0
+offset_left = 8.66667
+offset_top = 10.0
+offset_right = 58.6667
+offset_bottom = 60.0
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("7_e4pp7")
+
+[node name="home" type="TextureButton" parent="win menu/TextureRect"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -251.25
+offset_top = 525.0
+offset_right = -201.25
+offset_bottom = 580.0
+grow_horizontal = 2
+scale = Vector2(2.5, 2.5)
+pivot_offset = Vector2(25, 28)
+texture_normal = ExtResource("2_fyl4x")
+texture_pressed = ExtResource("3_rcsgv")
+texture_hover = ExtResource("4_4bqjh")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="win menu/TextureRect/home"]
+layout_mode = 0
+offset_left = 8.66667
+offset_top = 10.0
+offset_right = 58.6667
+offset_bottom = 60.0
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("8_fbqkd")
+
+[node name="restart" type="TextureButton" parent="win menu/TextureRect"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 48.75
+offset_top = 525.0
+offset_right = 98.75
+offset_bottom = 580.0
+grow_horizontal = 2
+scale = Vector2(2.5, 2.5)
+pivot_offset = Vector2(25, 28)
+texture_normal = ExtResource("2_fyl4x")
+texture_pressed = ExtResource("3_rcsgv")
+texture_hover = ExtResource("4_4bqjh")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="win menu/TextureRect/restart"]
+layout_mode = 0
+offset_left = 8.66667
+offset_top = 10.0
+offset_right = 58.6667
+offset_bottom = 60.0
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("9_aloj3")
+
+[node name="next level" type="TextureButton" parent="win menu/TextureRect"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 198.75
+offset_top = 525.0
+offset_right = 248.75
+offset_bottom = 580.0
+grow_horizontal = 2
+scale = Vector2(2.5, 2.5)
+pivot_offset = Vector2(25, 28)
+texture_normal = ExtResource("2_fyl4x")
+texture_pressed = ExtResource("3_rcsgv")
+texture_hover = ExtResource("4_4bqjh")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="win menu/TextureRect/next level"]
+layout_mode = 0
+offset_left = 8.66667
+offset_top = 10.0
+offset_right = 58.6667
+offset_bottom = 60.0
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("26_wbku3")
+
+[node name="secret unlock" type="Control" parent="."]
+visible = false
+z_index = 600
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="secret unlock"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = -57.0
+offset_top = -32.0
+offset_right = 1201.0
+offset_bottom = 673.0
+
+[node name="move" type="AnimationPlayer" parent="secret unlock"]
+libraries = {
+"": SubResource("AnimationLibrary_wnem4")
+}
+
+[node name="TextureRect" type="TextureRect" parent="secret unlock"]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 40.0
+offset_right = 1178.0
+offset_bottom = 740.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("12_sogrd")
+
+[node name="Label" type="Label" parent="secret unlock/TextureRect"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -378.0
+offset_top = 133.75
+offset_right = 378.0
+offset_bottom = 289.75
+grow_horizontal = 2
+text = "تم فتح المرحلة السرية  123"
+label_settings = SubResource("LabelSettings_4l3kr")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="levels" type="TextureButton" parent="secret unlock/TextureRect"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -101.25
+offset_top = 525.0
+offset_right = -51.25
+offset_bottom = 580.0
+grow_horizontal = 2
+scale = Vector2(2.5, 2.5)
+pivot_offset = Vector2(25, 28)
+texture_normal = ExtResource("2_fyl4x")
+texture_pressed = ExtResource("3_rcsgv")
+texture_hover = ExtResource("4_4bqjh")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="secret unlock/TextureRect/levels"]
+layout_mode = 0
+offset_left = 8.66667
+offset_top = 10.0
+offset_right = 58.6667
+offset_bottom = 60.0
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("7_e4pp7")
+
+[node name="home" type="TextureButton" parent="secret unlock/TextureRect"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -251.25
+offset_top = 475.0
+offset_right = -201.25
+offset_bottom = 530.0
+grow_horizontal = 2
+scale = Vector2(2.5, 2.5)
+pivot_offset = Vector2(25, 28)
+texture_normal = ExtResource("2_fyl4x")
+texture_pressed = ExtResource("3_rcsgv")
+texture_hover = ExtResource("4_4bqjh")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="secret unlock/TextureRect/home"]
+layout_mode = 0
+offset_left = 8.66667
+offset_top = 10.0
+offset_right = 58.6667
+offset_bottom = 60.0
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("8_fbqkd")
+
+[node name="restart" type="TextureButton" parent="secret unlock/TextureRect"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 48.75
+offset_top = 525.0
+offset_right = 98.75
+offset_bottom = 580.0
+grow_horizontal = 2
+scale = Vector2(2.5, 2.5)
+pivot_offset = Vector2(25, 28)
+texture_normal = ExtResource("2_fyl4x")
+texture_pressed = ExtResource("3_rcsgv")
+texture_hover = ExtResource("4_4bqjh")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="secret unlock/TextureRect/restart"]
+layout_mode = 0
+offset_left = 8.66667
+offset_top = 10.0
+offset_right = 58.6667
+offset_bottom = 60.0
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("9_aloj3")
+
+[node name="solution bloc" type="Control" parent="."]
+visible = false
+z_index = 600
+layout_mode = 1
+anchor_left = 0.482639
+anchor_right = 0.517361
+anchor_bottom = 0.0617284
+offset_left = -556.0
+offset_right = -556.0
+grow_horizontal = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="solution bloc"]
+layout_mode = 0
+offset_left = -78.0
+offset_top = -32.0
+offset_right = 1319.0
+offset_bottom = 713.0
+
+[node name="TextureRect" type="TextureRect" parent="solution bloc"]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 40.0
+offset_right = 1178.0
+offset_bottom = 740.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("12_sogrd")
+
+[node name="Label" type="Label" parent="solution bloc/TextureRect"]
+layout_mode = 0
+offset_left = 348.75
+offset_top = 72.5
+offset_right = 694.75
+offset_bottom = 207.5
+text = "مساعدة"
+label_settings = SubResource("LabelSettings_e0q80")
+horizontal_alignment = 1
+
+[node name="wait" type="Label" parent="solution bloc/TextureRect"]
+layout_mode = 0
+offset_left = 336.25
+offset_top = 251.25
+offset_right = 682.25
+offset_bottom = 386.25
+text = "انتظر"
+label_settings = SubResource("LabelSettings_lehkt")
+horizontal_alignment = 1
+
+[node name="time remaind" type="Label" parent="solution bloc/TextureRect/wait"]
+layout_mode = 0
+offset_left = -120.0
+offset_top = 92.5
+offset_right = 504.0
+offset_bottom = 272.5
+text = "05 : 02 : 01"
+label_settings = SubResource("LabelSettings_87dyt")
+
+[node name="visible" type="AnimationPlayer" parent="solution bloc/TextureRect"]
+libraries = {
+"": SubResource("AnimationLibrary_lemu3")
+}
+
+[node name="back" type="TextureButton" parent="solution bloc/TextureRect"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 3.28125
+anchor_top = 15.4643
+anchor_right = 8.28125
+anchor_bottom = 16.3393
+offset_left = -2857.5
+offset_top = -10255.0
+offset_right = -7607.5
+offset_bottom = -10782.5
+grow_vertical = 2
+scale = Vector2(0.655, 0.655)
+texture_normal = ExtResource("18_srghn")
+texture_pressed = ExtResource("19_mn5b8")
+texture_hover = ExtResource("20_ori07")
+texture_disabled = ExtResource("18_srghn")
+metadata/_edit_group_ = true
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="solution bloc/TextureRect/back"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 17.0
+offset_top = -27.5
+offset_right = 67.0
+offset_bottom = 22.5
+grow_vertical = 2
+texture = ExtResource("21_gy12t")
+
+[node name="Label" type="Label" parent="solution bloc/TextureRect/back"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -29.0
+offset_right = 88.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "الرجوع"
+label_settings = SubResource("LabelSettings_ln65u")
+
+[node name="show" type="TextureButton" parent="solution bloc/TextureRect"]
+visible = false
+self_modulate = Color(0, 1, 0, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 2.95
+anchor_top = 15.375
+anchor_right = 7.95
+anchor_bottom = 16.25
+offset_left = -2632.5
+offset_top = -10472.5
+offset_right = -7382.5
+offset_bottom = -11000.0
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("18_srghn")
+texture_pressed = ExtResource("19_mn5b8")
+texture_hover = ExtResource("20_ori07")
+texture_disabled = ExtResource("18_srghn")
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="solution bloc/TextureRect/show"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -76.0
+offset_top = -23.1667
+offset_right = 81.0
+offset_bottom = 25.8333
+grow_horizontal = 2
+grow_vertical = 2
+text = "إظهار الحل"
+label_settings = SubResource("LabelSettings_hdiq7")
+horizontal_alignment = 1
+
+[node name="solutions" type="GridContainer" parent="solution bloc/TextureRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 477.0
+offset_top = 339.75
+offset_right = -473.0
+offset_bottom = -310.25
+grow_horizontal = 2
+grow_vertical = 2
+columns = 15
+
+[connection signal="pressed" from="setting" to="." method="_on_setting_pressed"]
+[connection signal="pressed" from="levels" to="." method="_on_levels_pressed"]
+[connection signal="pressed" from="home" to="." method="_on_home_pressed"]
+[connection signal="pressed" from="restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="solution" to="." method="_on_solution_pressed"]
+[connection signal="pressed" from="setting menu/TextureRect/back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="setting menu/TextureRect/save" to="." method="_on_save_pressed"]
+[connection signal="pressed" from="win menu/TextureRect/levels" to="." method="_on_levels_pressed"]
+[connection signal="pressed" from="win menu/TextureRect/home" to="." method="_on_home_pressed"]
+[connection signal="pressed" from="win menu/TextureRect/restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="win menu/TextureRect/next level" to="." method="_on_next_level_pressed"]
+[connection signal="pressed" from="secret unlock/TextureRect/levels" to="." method="_on_levels_pressed"]
+[connection signal="pressed" from="secret unlock/TextureRect/home" to="." method="_on_home_pressed"]
+[connection signal="pressed" from="secret unlock/TextureRect/restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="solution bloc/TextureRect/back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="solution bloc/TextureRect/show" to="." method="_on_show_pressed"]

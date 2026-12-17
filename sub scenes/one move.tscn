@@ -1,0 +1,49 @@
+[gd_scene load_steps=8 format=3 uid="uid://cexo5o5e773rf"]
+
+[ext_resource type="Script" path="res://scripts/one.gd" id="1_tcrqd"]
+[ext_resource type="Texture2D" uid="uid://b0rmv4rs0ug8o" path="res://images/just one move/animation/1.png" id="2_on13p"]
+[ext_resource type="Texture2D" uid="uid://dq3casnxfq1a8" path="res://images/just one move/animation/2.png" id="3_gf0d6"]
+[ext_resource type="Texture2D" uid="uid://ceoipuqt50pq8" path="res://images/just one move/animation/3.png" id="4_d16e6"]
+[ext_resource type="Texture2D" uid="uid://b1vyml031v50h" path="res://images/just one move/animation/4.png" id="5_sf3dd"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2tcsi"]
+animations = [{
+"frames": [{
+"duration": 8.0,
+"texture": ExtResource("2_on13p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_gf0d6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_d16e6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_sf3dd")
+}],
+"loop": true,
+"name": &"light",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t06wn"]
+radius = 5.0
+
+[node name="one" type="Area2D"]
+position = Vector2(336, 208)
+collision_layer = 255
+collision_mask = 255
+script = ExtResource("1_tcrqd")
+metadata/_edit_group_ = true
+
+[node name="light" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_2tcsi")
+animation = &"light"
+frame_progress = 0.647278
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("CircleShape2D_t06wn")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

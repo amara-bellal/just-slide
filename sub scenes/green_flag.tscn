@@ -1,0 +1,92 @@
+[gd_scene load_steps=10 format=3 uid="uid://dc6li3ee424b3"]
+
+[ext_resource type="Texture2D" uid="uid://65s6sgromjb3" path="res://images/win flag/green/1.png" id="1_7y00j"]
+[ext_resource type="Script" path="res://scripts/win_flag.gd" id="1_utbxt"]
+[ext_resource type="Texture2D" uid="uid://ck2i823beiqo4" path="res://images/win flag/green/2.png" id="2_5a688"]
+[ext_resource type="Texture2D" uid="uid://ul2ccuohxo1x" path="res://images/lights/green light.png" id="4_74ibi"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pqrrd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_7y00j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_5a688")
+}],
+"loop": true,
+"name": &"color",
+"speed": 2.5
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nrd1e"]
+size = Vector2(8, 8)
+
+[sub_resource type="Animation" id="Animation_fwor6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointLight2D:texture_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_fwja6"]
+resource_name = "light"
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointLight2D:texture_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 0.5, 2),
+"update": 0,
+"values": [1.0, 0.8, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hdulr"]
+_data = {
+"RESET": SubResource("Animation_fwor6"),
+"light": SubResource("Animation_fwja6")
+}
+
+[node name="win_green" type="Area2D" groups=["green flag"]]
+script = ExtResource("1_utbxt")
+
+[node name="color" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_pqrrd")
+animation = &"color"
+frame = 1
+frame_progress = 0.356042
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_nrd1e")
+debug_color = Color(0.618289, 0.523534, 0.333308, 0.839216)
+
+[node name="light" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_hdulr")
+}
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+visible = false
+z_index = 500
+z_as_relative = false
+texture_filter = 2
+color = Color(0, 1, 0, 1)
+energy = 0.5
+texture = ExtResource("4_74ibi")
+height = 3.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

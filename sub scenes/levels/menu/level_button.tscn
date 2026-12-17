@@ -1,0 +1,145 @@
+[gd_scene load_steps=18 format=3 uid="uid://dphng2j3icsey"]
+
+[ext_resource type="Texture2D" uid="uid://b17wvus18w8as" path="res://images/menu/play normal button.png" id="1_dmnrj"]
+[ext_resource type="Texture2D" uid="uid://b0usqm2ypvp2b" path="res://images/menu/play pressed button.png" id="2_fjjj4"]
+[ext_resource type="Texture2D" uid="uid://ckdg4vrls3kxo" path="res://images/menu/play hover button.png" id="3_m5npx"]
+[ext_resource type="Script" path="res://scripts/level_button.gd" id="4_c40xp"]
+[ext_resource type="Texture2D" uid="uid://d1xaw3johat6n" path="res://images/menu/lock level.png" id="5_8yogp"]
+[ext_resource type="FontFile" uid="uid://c4qstdnbhhx8y" path="res://fonts/PixelAE-Regular.ttf" id="6_1ppvy"]
+[ext_resource type="AudioStream" uid="uid://c0nv7k51c6ybt" path="res://sounds/click.mp3" id="7_2f0mi"]
+[ext_resource type="Texture2D" uid="uid://oqib03pb7jyv" path="res://images/star level/info star lvl/1.png" id="8_hgo68"]
+[ext_resource type="Texture2D" uid="uid://dx3ofickvqmky" path="res://images/star level/info star lvl/2.png" id="9_vctmv"]
+[ext_resource type="Texture2D" uid="uid://cur6gw4mq8kcn" path="res://images/star level/info star lvl/3.png" id="10_5tn3f"]
+[ext_resource type="Texture2D" uid="uid://cghojci6tyh2a" path="res://images/star level/info star lvl/4.png" id="11_y72sf"]
+[ext_resource type="Texture2D" uid="uid://bekf36g8ysuyn" path="res://images/star level/completed.png" id="12_hqkw3"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hqfnw"]
+font = ExtResource("6_1ppvy")
+font_size = 20
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_elujt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_vqtju"]
+resource_name = "visible"
+length = 0.5
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.5),
+"transitions": PackedFloat32Array(0.5, 0.5, 0.5),
+"update": 0,
+"values": [Vector2(1.5, 1.5), Vector2(2.35, 2.35), Vector2(2, 2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k1ust"]
+_data = {
+"RESET": SubResource("Animation_elujt"),
+"visible": SubResource("Animation_vqtju")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cjkbd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_hgo68")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_vctmv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_5tn3f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_y72sf")
+}],
+"loop": true,
+"name": &"star",
+"speed": 5.0
+}]
+
+[node name="level button" type="TextureButton"]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 30.0
+scale = Vector2(2, 2)
+pivot_offset = Vector2(25, 27.625)
+texture_normal = ExtResource("1_dmnrj")
+texture_pressed = ExtResource("2_fjjj4")
+texture_hover = ExtResource("3_m5npx")
+script = ExtResource("4_c40xp")
+metadata/_edit_group_ = true
+
+[node name="lock" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -16.5
+offset_right = 38.0
+offset_bottom = 33.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_8yogp")
+
+[node name="num" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 6.0
+offset_top = 11.0
+offset_right = 46.0
+offset_bottom = 34.0
+label_settings = SubResource("LabelSettings_hqfnw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="click" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_2f0mi")
+volume_db = 6.0
+
+[node name="zoom" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_k1ust")
+}
+
+[node name="stars" type="AnimatedSprite2D" parent="."]
+visible = false
+texture_filter = 2
+position = Vector2(25, 43.8125)
+scale = Vector2(0.25, 0.25)
+sprite_frames = SubResource("SpriteFrames_cjkbd")
+animation = &"star"
+
+[node name="completed" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 2
+position = Vector2(38, 41.8125)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("12_hqkw3")
+
+[connection signal="pressed" from="." to="." method="_on_choose_level_pressed"]

@@ -1,0 +1,95 @@
+[gd_scene load_steps=12 format=3 uid="uid://d1n2iay1501r7"]
+
+[ext_resource type="Script" path="res://scripts/source.gd" id="1_48rj7"]
+[ext_resource type="Texture2D" uid="uid://d1gkvthb0r4bo" path="res://images/objets/eclectric/power source/1.png" id="1_xhir5"]
+[ext_resource type="Texture2D" uid="uid://dg3g16cqyef51" path="res://images/objets/eclectric/power source/2.png" id="2_lt8ow"]
+[ext_resource type="Texture2D" uid="uid://bpf742s7k63to" path="res://images/objets/eclectric/power source/3.png" id="3_2ww1i"]
+[ext_resource type="Texture2D" uid="uid://dpx66dj0o2ftr" path="res://images/objets/eclectric/power source/4.png" id="4_mf8ra"]
+[ext_resource type="Texture2D" uid="uid://dsdagjf2y7bbb" path="res://images/objets/eclectric/on off light/1.png" id="5_frgsy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_16hua"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_xhir5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_lt8ow")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_2ww1i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_mf8ra")
+}],
+"loop": true,
+"name": &"light",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oxsqm"]
+size = Vector2(32, 32)
+
+[sub_resource type="Animation" id="Animation_k5s5a"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("on off:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_uxl43"]
+resource_name = "on"
+length = 1.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("on off:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 1, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jkga6"]
+_data = {
+"RESET": SubResource("Animation_k5s5a"),
+"on": SubResource("Animation_uxl43")
+}
+
+[node name="source" type="Area2D" groups=["source"]]
+z_index = -10
+z_as_relative = false
+position = Vector2(304, 208)
+script = ExtResource("1_48rj7")
+metadata/_edit_group_ = true
+
+[node name="on off" type="Sprite2D" parent="."]
+texture = ExtResource("5_frgsy")
+
+[node name="power light" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_16hua")
+animation = &"light"
+frame = 2
+frame_progress = 0.907046
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+scale = Vector2(0.3, 0.3)
+shape = SubResource("RectangleShape2D_oxsqm")
+
+[node name="on power" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_jkga6")
+}

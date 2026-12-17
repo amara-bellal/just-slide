@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3 uid="uid://bhl5pwg5jiblv"]
+
+[ext_resource type="Script" path="res://scripts/stop.gd" id="1_rgcar"]
+[ext_resource type="Texture2D" uid="uid://bseberexbta30" path="res://images/stop/1.png" id="2_7e6y7"]
+[ext_resource type="Texture2D" uid="uid://b8kueb2igp2pn" path="res://images/stop/2.png" id="3_jog1y"]
+[ext_resource type="Texture2D" uid="uid://ls5wb2nut0ty" path="res://images/stop/3.png" id="4_ms0kc"]
+[ext_resource type="Texture2D" uid="uid://bgf83knx74e1u" path="res://images/stop/4.png" id="5_cydxk"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qbur8"]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("2_7e6y7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_jog1y")
+}, {
+"duration": 4.0,
+"texture": ExtResource("4_ms0kc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_cydxk")
+}],
+"loop": true,
+"name": &"light",
+"speed": 9.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8edvp"]
+size = Vector2(32, 32)
+
+[node name="stop" type="Area2D" groups=["stop"]]
+position = Vector2(502, 323)
+collision_layer = 79
+collision_mask = 15
+script = ExtResource("1_rgcar")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_qbur8")
+animation = &"light"
+frame = 2
+frame_progress = 0.376095
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("RectangleShape2D_8edvp")

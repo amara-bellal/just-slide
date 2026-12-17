@@ -1,0 +1,34 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://bg0wg3l1uni7b"
+path="res://.godot/imported/slider mouse hover.png-4b68452f85c22c2112c4f467c5735963.ctex"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://images/menu/slider mouse hover.png"
+dest_files=["res://.godot/imported/slider mouse hover.png-4b68452f85c22c2112c4f467c5735963.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=false
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

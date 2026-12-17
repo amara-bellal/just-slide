@@ -1,0 +1,374 @@
+[gd_scene load_steps=24 format=4 uid="uid://b1rc3olh10xv8"]
+
+[ext_resource type="Texture2D" uid="uid://dxlmyr24pkkek" path="res://images/menu/background.png" id="1_h2iyw"]
+[ext_resource type="Script" path="res://scripts/levels_menu.gd" id="1_yy0bp"]
+[ext_resource type="Texture2D" uid="uid://depd8k3k7mc0n" path="res://images/menu/next normal button.png" id="3_k4lgj"]
+[ext_resource type="Texture2D" uid="uid://noyxkrrtd6w0" path="res://images/menu/next pressed button.png" id="4_smtnp"]
+[ext_resource type="Texture2D" uid="uid://du2jujne2b4x5" path="res://images/menu/next hover button.png" id="5_ox73c"]
+[ext_resource type="Texture2D" uid="uid://d0b2n57flls4f" path="res://images/menu/next disable button.png" id="6_5jr4y"]
+[ext_resource type="Texture2D" uid="uid://cqjc35vvuo7ny" path="res://images/menu/back button.png" id="7_xfhis"]
+[ext_resource type="AudioStream" uid="uid://c0nv7k51c6ybt" path="res://sounds/click.mp3" id="8_6mc1b"]
+[ext_resource type="Texture2D" uid="uid://c3iilql36qaf" path="res://images/menu/plane of button not pressed.png" id="9_8qv72"]
+[ext_resource type="Texture2D" uid="uid://b2ikg067k2nu0" path="res://images/menu/plane of button.png" id="10_17s2e"]
+[ext_resource type="Texture2D" uid="uid://dhr6rnpx7aoq2" path="res://images/menu/plane of button hover.png" id="11_487wb"]
+[ext_resource type="Texture2D" uid="uid://cdb3ywqw3fiy" path="res://images/menu/home button.png" id="12_xsmtq"]
+[ext_resource type="FontFile" uid="uid://c4qstdnbhhx8y" path="res://fonts/PixelAE-Regular.ttf" id="13_d8qu6"]
+[ext_resource type="Texture2D" uid="uid://iq7cl4rlnaxh" path="res://images/menu/secret levels button.png" id="14_2mand"]
+[ext_resource type="Texture2D" uid="uid://bpnii14sn00kh" path="res://images/menu/new.png" id="14_a8g8s"]
+[ext_resource type="Texture2D" uid="uid://dj6vgtmvtwpss" path="res://images/menu/levels button.png" id="15_guky5"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_egbee"]
+texture = ExtResource("1_h2iyw")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_e6swu"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_egbee")
+
+[sub_resource type="LabelSettings" id="LabelSettings_hxtpx"]
+font = ExtResource("13_d8qu6")
+font_size = 25
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xalhw"]
+font = ExtResource("13_d8qu6")
+font_size = 22
+font_color = Color(0.839216, 0, 0.0156863, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_j5xyk"]
+font = ExtResource("13_d8qu6")
+font_size = 28
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xykv8"]
+font = ExtResource("13_d8qu6")
+font_size = 100
+outline_size = 50
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4ybvi"]
+font = ExtResource("13_d8qu6")
+font_size = 25
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[node name="levels menu" type="Node2D"]
+script = ExtResource("1_yy0bp")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+z_index = -2
+z_as_relative = false
+position = Vector2(-20, -15.343)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAABAAgAAAAAAAAAAAABAAkAAAAAAAAAAAABAAoAAAAAAAAAAAACAAAAAAAAAAAAAAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAACAAMAAAAAAAAAAAACAAQAAAAAAAAAAAACAAUAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAACAAkAAAAAAAAAAAACAAoAAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAADAAQAAAAAAAAAAAADAAUAAAAAAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAADAAkAAAAAAAAAAAADAAoAAAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAAAAAAEAAkAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAAAAAAAAAAAAAAFAAEAAAAAAAAAAAAFAAIAAAAAAAAAAAAFAAMAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAFAAgAAAAAAAAAAAAFAAkAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAAAAAAAAAAAAAAGAAEAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAGAAkAAAAAAAAAAAAGAAoAAAAAAAAAAAAHAAAAAAAAAAAAAAAHAAEAAAAAAAAAAAAHAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAQAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAHAAkAAAAAAAAAAAAHAAoAAAAAAAAAAAAIAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAAAAAAAAAIAAkAAAAAAAAAAAAIAAoAAAAAAAAAAAAJAAAAAAAAAAAAAAAJAAEAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAAAAAAAAAJAAgAAAAAAAAAAAAJAAkAAAAAAAAAAAAJAAoAAAAAAAAAAAAKAAAAAAAAAAAAAAAKAAEAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAQAAAAAAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAAKAAkAAAAAAAAAAAAKAAoAAAAAAAAAAAALAAAAAAAAAAAAAAALAAEAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAALAAQAAAAAAAAAAAALAAUAAAAAAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAALAAgAAAAAAAAAAAALAAkAAAAAAAAAAAALAAoAAAAAAAAAAAAMAAAAAAAAAAAAAAAMAAEAAAAAAAAAAAAMAAIAAAAAAAAAAAAMAAMAAAAAAAAAAAAMAAQAAAAAAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAAAAAAAAAMAAkAAAAAAAAAAAAMAAoAAAAAAAAAAAANAAAAAAAAAAAAAAANAAEAAAAAAAAAAAANAAIAAAAAAAAAAAANAAMAAAAAAAAAAAANAAQAAAAAAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAAAAAAAAANAAgAAAAAAAAAAAANAAkAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAAAAAAAAAAAAAAOAAEAAAAAAAAAAAAOAAIAAAAAAAAAAAAOAAMAAAAAAAAAAAAOAAQAAAAAAAAAAAAOAAUAAAAAAAAAAAAOAAYAAAAAAAAAAAAOAAcAAAAAAAAAAAAOAAgAAAAAAAAAAAAOAAkAAAAAAAAAAAAOAAoAAAAAAAAAAAAPAAAAAAAAAAAAAAAPAAEAAAAAAAAAAAAPAAIAAAAAAAAAAAAPAAMAAAAAAAAAAAAPAAQAAAAAAAAAAAAPAAUAAAAAAAAAAAAPAAYAAAAAAAAAAAAPAAcAAAAAAAAAAAAPAAgAAAAAAAAAAAAPAAkAAAAAAAAAAAAPAAoAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAEAAAAAAAAAAAAQAAIAAAAAAAAAAAAQAAMAAAAAAAAAAAAQAAQAAAAAAAAAAAAQAAUAAAAAAAAAAAAQAAYAAAAAAAAAAAAQAAcAAAAAAAAAAAAQAAgAAAAAAAAAAAAQAAkAAAAAAAAAAAAQAAoAAAAAAAAAAAARAAAAAAAAAAAAAAARAAEAAAAAAAAAAAARAAIAAAAAAAAAAAARAAMAAAAAAAAAAAARAAQAAAAAAAAAAAARAAUAAAAAAAAAAAARAAYAAAAAAAAAAAARAAcAAAAAAAAAAAARAAgAAAAAAAAAAAARAAkAAAAAAAAAAAARAAoAAAAAAAAAAAASAAAAAAAAAAAAAAASAAEAAAAAAAAAAAASAAIAAAAAAAAAAAASAAMAAAAAAAAAAAASAAQAAAAAAAAAAAASAAUAAAAAAAAAAAASAAYAAAAAAAAAAAASAAcAAAAAAAAAAAASAAgAAAAAAAAAAAASAAkAAAAAAAAAAAASAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAAwAAAAAAAAAAAABAAsAAAAAAAAAAAABAAwAAAAAAAAAAAACAAsAAAAAAAAAAAACAAwAAAAAAAAAAAADAAsAAAAAAAAAAAADAAwAAAAAAAAAAAAEAAsAAAAAAAAAAAAEAAwAAAAAAAAAAAAFAAsAAAAAAAAAAAAFAAwAAAAAAAAAAAAGAAsAAAAAAAAAAAAGAAwAAAAAAAAAAAAHAAsAAAAAAAAAAAAHAAwAAAAAAAAAAAAIAAsAAAAAAAAAAAAIAAwAAAAAAAAAAAAJAAsAAAAAAAAAAAAJAAwAAAAAAAAAAAAKAAsAAAAAAAAAAAAKAAwAAAAAAAAAAAALAAsAAAAAAAAAAAALAAwAAAAAAAAAAAAMAAsAAAAAAAAAAAAMAAwAAAAAAAAAAAANAAsAAAAAAAAAAAANAAwAAAAAAAAAAAAOAAsAAAAAAAAAAAAOAAwAAAAAAAAAAAAPAAsAAAAAAAAAAAAPAAwAAAAAAAAAAAAQAAsAAAAAAAAAAAAQAAwAAAAAAAAAAAARAAsAAAAAAAAAAAARAAwAAAAAAAAAAAASAAsAAAAAAAAAAAASAAwAAAAAAAAAAAATAAAAAAAAAAAAAAATAAEAAAAAAAAAAAATAAIAAAAAAAAAAAATAAMAAAAAAAAAAAATAAQAAAAAAAAAAAATAAUAAAAAAAAAAAATAAYAAAAAAAAAAAATAAcAAAAAAAAAAAATAAgAAAAAAAAAAAATAAkAAAAAAAAAAAATAAoAAAAAAAAAAAATAAsAAAAAAAAAAAATAAwAAAAAAAAAAAAUAAAAAAAAAAAAAAAUAAEAAAAAAAAAAAAUAAIAAAAAAAAAAAAUAAMAAAAAAAAAAAAUAAQAAAAAAAAAAAAUAAUAAAAAAAAAAAAUAAYAAAAAAAAAAAAUAAcAAAAAAAAAAAAUAAgAAAAAAAAAAAAUAAkAAAAAAAAAAAAUAAoAAAAAAAAAAAAUAAsAAAAAAAAAAAAUAAwAAAAAAAAAAAAVAAAAAAAAAAAAAAAVAAEAAAAAAAAAAAAVAAIAAAAAAAAAAAAVAAMAAAAAAAAAAAAVAAQAAAAAAAAAAAAVAAUAAAAAAAAAAAAVAAYAAAAAAAAAAAAVAAcAAAAAAAAAAAAVAAgAAAAAAAAAAAAVAAkAAAAAAAAAAAAVAAoAAAAAAAAAAAAVAAsAAAAAAAAAAAAVAAwAAAAAAAAAAAAWAAAAAAAAAAAAAAAWAAEAAAAAAAAAAAAWAAIAAAAAAAAAAAAWAAMAAAAAAAAAAAAWAAQAAAAAAAAAAAAWAAUAAAAAAAAAAAAWAAYAAAAAAAAAAAAWAAcAAAAAAAAAAAAWAAgAAAAAAAAAAAAWAAkAAAAAAAAAAAAWAAoAAAAAAAAAAAAWAAsAAAAAAAAAAAAWAAwAAAAAAAAAAAACAP//AAAAAAAAAAADAP//AAAAAAAAAAAEAP//AAAAAAAAAAAFAP//AAAAAAAAAAAGAP//AAAAAAAAAAAHAP//AAAAAAAAAAAIAP//AAAAAAAAAAAJAP//AAAAAAAAAAAKAP//AAAAAAAAAAALAP//AAAAAAAAAAAMAP//AAAAAAAAAAANAP//AAAAAAAAAAAOAP//AAAAAAAAAAAPAP//AAAAAAAAAAAQAP//AAAAAAAAAAARAP//AAAAAAAAAAASAP//AAAAAAAAAAATAP//AAAAAAAAAAAUAP//AAAAAAAAAAAVAP//AAAAAAAAAAAWAP//AAAAAAAAAAAXAP//AAAAAAAAAAAXAAAAAAAAAAAAAAAXAAEAAAAAAAAAAAAXAAIAAAAAAAAAAAAXAAMAAAAAAAAAAAAXAAQAAAAAAAAAAAAXAAUAAAAAAAAAAAAXAAYAAAAAAAAAAAAXAAcAAAAAAAAAAAAXAAgAAAAAAAAAAAAXAAkAAAAAAAAAAAAXAAoAAAAAAAAAAAAXAAsAAAAAAAAAAAAYAP//AAAAAAAAAAAYAAAAAAAAAAAAAAAYAAEAAAAAAAAAAAAYAAIAAAAAAAAAAAAYAAMAAAAAAAAAAAAYAAQAAAAAAAAAAAAYAAUAAAAAAAAAAAAYAAYAAAAAAAAAAAAYAAcAAAAAAAAAAAAYAAgAAAAAAAAAAAAYAAkAAAAAAAAAAAAYAAoAAAAAAAAAAAAYAAsAAAAAAAAAAAACAA0AAAAAAAAAAAADAA0AAAAAAAAAAAAEAA0AAAAAAAAAAAAFAA0AAAAAAAAAAAAGAA0AAAAAAAAAAAAHAA0AAAAAAAAAAAAIAA0AAAAAAAAAAAAJAA0AAAAAAAAAAAAKAA0AAAAAAAAAAAALAA0AAAAAAAAAAAAMAA0AAAAAAAAAAAANAA0AAAAAAAAAAAAOAA0AAAAAAAAAAAAPAA0AAAAAAAAAAAAQAA0AAAAAAAAAAAARAA0AAAAAAAAAAAASAA0AAAAAAAAAAAATAA0AAAAAAAAAAAAUAA0AAAAAAAAAAAAVAA0AAAAAAAAAAAAWAA0AAAAAAAAAAAAXAAwAAAAAAAAAAAAXAA0AAAAAAAAAAAAYAAwAAAAAAAAAAAAYAA0AAAAAAAAAAAAZAP//AAAAAAAAAAAZAAAAAAAAAAAAAAAZAAEAAAAAAAAAAAAZAAIAAAAAAAAAAAAZAAMAAAAAAAAAAAAZAAQAAAAAAAAAAAAZAAUAAAAAAAAAAAAZAAYAAAAAAAAAAAAZAAcAAAAAAAAAAAAZAAgAAAAAAAAAAAAZAAkAAAAAAAAAAAAZAAoAAAAAAAAAAAAZAAsAAAAAAAAAAAAaAP//AAAAAAAAAAAaAAAAAAAAAAAAAAAaAAEAAAAAAAAAAAAaAAIAAAAAAAAAAAAaAAMAAAAAAAAAAAAaAAQAAAAAAAAAAAAaAAUAAAAAAAAAAAAaAAYAAAAAAAAAAAAaAAcAAAAAAAAAAAAaAAgAAAAAAAAAAAAaAAkAAAAAAAAAAAAaAAoAAAAAAAAAAAAaAAsAAAAAAAAAAAAbAP//AAAAAAAAAAAbAAAAAAAAAAAAAAAbAAEAAAAAAAAAAAAbAAIAAAAAAAAAAAAbAAMAAAAAAAAAAAAbAAQAAAAAAAAAAAAbAAUAAAAAAAAAAAAbAAYAAAAAAAAAAAAbAAcAAAAAAAAAAAAbAAgAAAAAAAAAAAAbAAkAAAAAAAAAAAAbAAoAAAAAAAAAAAAbAAsAAAAAAAAAAAAcAP//AAAAAAAAAAAcAAAAAAAAAAAAAAAcAAEAAAAAAAAAAAAcAAIAAAAAAAAAAAAcAAMAAAAAAAAAAAAcAAQAAAAAAAAAAAAcAAUAAAAAAAAAAAAcAAYAAAAAAAAAAAAcAAcAAAAAAAAAAAAcAAgAAAAAAAAAAAAcAAkAAAAAAAAAAAAcAAoAAAAAAAAAAAAcAAsAAAAAAAAAAAAdAP//AAAAAAAAAAAdAAAAAAAAAAAAAAAdAAEAAAAAAAAAAAAdAAIAAAAAAAAAAAAdAAMAAAAAAAAAAAAdAAQAAAAAAAAAAAAdAAUAAAAAAAAAAAAdAAYAAAAAAAAAAAAdAAcAAAAAAAAAAAAdAAgAAAAAAAAAAAAdAAkAAAAAAAAAAAAdAAoAAAAAAAAAAAAdAAsAAAAAAAAAAAAeAP//AAAAAAAAAAAeAAAAAAAAAAAAAAAeAAEAAAAAAAAAAAAeAAIAAAAAAAAAAAAeAAMAAAAAAAAAAAAeAAQAAAAAAAAAAAAeAAUAAAAAAAAAAAAeAAYAAAAAAAAAAAAeAAcAAAAAAAAAAAAeAAgAAAAAAAAAAAAeAAkAAAAAAAAAAAAeAAoAAAAAAAAAAAAeAAsAAAAAAAAAAAAfAP//AAAAAAAAAAAfAAAAAAAAAAAAAAAfAAEAAAAAAAAAAAAfAAIAAAAAAAAAAAAfAAMAAAAAAAAAAAAfAAQAAAAAAAAAAAAfAAUAAAAAAAAAAAAfAAYAAAAAAAAAAAAfAAcAAAAAAAAAAAAfAAgAAAAAAAAAAAAfAAkAAAAAAAAAAAAfAAoAAAAAAAAAAAAfAAsAAAAAAAAAAAAZAAwAAAAAAAAAAAAZAA0AAAAAAAAAAAAaAAwAAAAAAAAAAAAaAA0AAAAAAAAAAAAbAAwAAAAAAAAAAAAbAA0AAAAAAAAAAAAcAAwAAAAAAAAAAAAcAA0AAAAAAAAAAAAdAAwAAAAAAAAAAAAdAA0AAAAAAAAAAAAeAAwAAAAAAAAAAAAeAA0AAAAAAAAAAAAfAAwAAAAAAAAAAAAfAA0AAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_e6swu")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
+
+[node name="levels" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1168.0
+offset_bottom = 656.0
+
+[node name="next" type="TextureButton" parent="."]
+offset_left = 1034.0
+offset_top = 176.0
+offset_right = 1084.0
+offset_bottom = 331.0
+scale = Vector2(2, 2)
+texture_normal = ExtResource("3_k4lgj")
+texture_pressed = ExtResource("4_smtnp")
+texture_hover = ExtResource("5_ox73c")
+texture_disabled = ExtResource("6_5jr4y")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="next"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.46
+anchor_top = 0.458
+anchor_right = 0.46
+anchor_bottom = 0.5
+offset_left = 27.0
+offset_top = 30.01
+offset_right = 77.0
+offset_bottom = 73.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(-1, -1)
+texture = ExtResource("7_xfhis")
+
+[node name="click" type="AudioStreamPlayer2D" parent="next"]
+position = Vector2(-456.5, 0)
+rotation = 3.14159
+scale = Vector2(1, -1)
+stream = ExtResource("8_6mc1b")
+volume_db = 6.0
+
+[node name="prev" type="TextureButton" parent="."]
+offset_left = 121.0
+offset_top = 176.0
+offset_right = 171.0
+offset_bottom = 331.0
+scale = Vector2(-2, 2)
+texture_normal = ExtResource("3_k4lgj")
+texture_pressed = ExtResource("4_smtnp")
+texture_hover = ExtResource("5_ox73c")
+texture_disabled = ExtResource("6_5jr4y")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="prev"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.46
+anchor_top = 0.458
+anchor_right = 0.46
+anchor_bottom = 0.5
+offset_left = 27.0
+offset_top = 30.01
+offset_right = 77.0
+offset_bottom = 73.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(-1, -1)
+texture = ExtResource("7_xfhis")
+
+[node name="click" type="AudioStreamPlayer2D" parent="prev"]
+position = Vector2(-456.5, 0)
+rotation = 3.14159
+scale = Vector2(1, -1)
+stream = ExtResource("8_6mc1b")
+volume_db = 6.0
+
+[node name="home" type="TextureButton" parent="."]
+anchors_preset = -1
+anchor_left = 2.9
+anchor_top = 10.425
+anchor_right = 2.9
+anchor_bottom = 10.425
+offset_left = 452.0
+offset_top = 536.0
+offset_right = 702.0
+offset_bottom = 621.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("9_8qv72")
+texture_pressed = ExtResource("10_17s2e")
+texture_hover = ExtResource("11_487wb")
+texture_disabled = ExtResource("9_8qv72")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="home"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 17.0
+offset_top = -25.0
+offset_right = 67.0
+offset_bottom = 25.0
+grow_vertical = 2
+texture = ExtResource("12_xsmtq")
+
+[node name="Label" type="Label" parent="home"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.0
+offset_top = -17.0
+offset_right = 112.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "الصفحة الرئيسية"
+label_settings = SubResource("LabelSettings_hxtpx")
+
+[node name="click" type="AudioStreamPlayer2D" parent="home"]
+position = Vector2(-456.5, 0)
+rotation = 3.14159
+scale = Vector2(1, -1)
+stream = ExtResource("8_6mc1b")
+volume_db = 6.0
+
+[node name="secret levels" type="TextureButton" parent="."]
+visible = false
+anchors_preset = -1
+anchor_left = 2.9
+anchor_top = 10.425
+anchor_right = 2.9
+anchor_bottom = 10.425
+offset_left = 746.0
+offset_top = 536.0
+offset_right = 996.0
+offset_bottom = 621.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("9_8qv72")
+texture_pressed = ExtResource("10_17s2e")
+texture_hover = ExtResource("11_487wb")
+texture_disabled = ExtResource("9_8qv72")
+metadata/_edit_group_ = true
+
+[node name="new" type="TextureRect" parent="secret levels"]
+z_index = -1
+z_as_relative = false
+layout_mode = 0
+offset_left = 239.0
+offset_top = 22.0
+offset_right = 340.0
+offset_bottom = 62.0
+texture = ExtResource("14_a8g8s")
+
+[node name="Label" type="Label" parent="secret levels/new"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 1.0
+offset_right = 66.0
+offset_bottom = 34.0
+text = "جديد"
+label_settings = SubResource("LabelSettings_xalhw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="secret levels"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 17.0
+offset_top = -25.0
+offset_right = 67.0
+offset_bottom = 25.0
+grow_vertical = 2
+texture = ExtResource("14_2mand")
+
+[node name="Label" type="Label" parent="secret levels"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -42.0
+offset_top = -21.0
+offset_right = 115.0
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "المراحل السرية"
+label_settings = SubResource("LabelSettings_j5xyk")
+
+[node name="click" type="AudioStreamPlayer2D" parent="secret levels"]
+position = Vector2(-456.5, 0)
+rotation = 3.14159
+scale = Vector2(1, -1)
+stream = ExtResource("8_6mc1b")
+volume_db = 6.0
+
+[node name="title" type="Label" parent="."]
+visible = false
+offset_left = 415.0
+offset_top = 4.0
+offset_right = 737.0
+offset_bottom = 154.0
+pivot_offset = Vector2(161, 75)
+text = "المراحل"
+label_settings = SubResource("LabelSettings_xykv8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="normal levels" type="TextureButton" parent="."]
+visible = false
+anchors_preset = -1
+anchor_left = 2.9
+anchor_top = 10.425
+anchor_right = 2.9
+anchor_bottom = 10.425
+offset_left = 746.0
+offset_top = 536.0
+offset_right = 996.0
+offset_bottom = 621.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("9_8qv72")
+texture_pressed = ExtResource("10_17s2e")
+texture_hover = ExtResource("11_487wb")
+texture_disabled = ExtResource("9_8qv72")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="normal levels"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 17.0
+offset_top = -25.0
+offset_right = 67.0
+offset_bottom = 25.0
+grow_vertical = 2
+texture = ExtResource("15_guky5")
+
+[node name="Label" type="Label" parent="normal levels"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -19.0
+offset_right = 113.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "المراحل الرئيسية"
+label_settings = SubResource("LabelSettings_4ybvi")
+
+[node name="click" type="AudioStreamPlayer2D" parent="normal levels"]
+position = Vector2(-456.5, 0)
+rotation = 3.14159
+scale = Vector2(1, -1)
+stream = ExtResource("8_6mc1b")
+volume_db = 6.0
+
+[node name="title2" type="Label" parent="."]
+visible = false
+offset_left = 302.0
+offset_top = 27.0
+offset_right = 862.0
+offset_bottom = 177.0
+pivot_offset = Vector2(280, 75)
+text = "المراحل السرية"
+label_settings = SubResource("LabelSettings_xykv8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="next" to="." method="_on_next_pressed"]
+[connection signal="pressed" from="prev" to="." method="_on_prev_pressed"]
+[connection signal="pressed" from="home" to="." method="_on_home_pressed"]
+[connection signal="pressed" from="secret levels" to="." method="_on_secret_levels_pressed"]
+[connection signal="pressed" from="normal levels" to="." method="_on_normal_levels_pressed"]

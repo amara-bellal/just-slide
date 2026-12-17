@@ -1,0 +1,121 @@
+[gd_scene load_steps=13 format=3 uid="uid://bv380ux70h1yu"]
+
+[ext_resource type="Script" path="res://scripts/move.gd" id="1_t60q1"]
+[ext_resource type="Texture2D" uid="uid://c42cdapml5pdh" path="res://images/objets/sponge.png" id="2_r2th3"]
+[ext_resource type="Script" path="res://scripts/ray.gd" id="3_25vcs"]
+[ext_resource type="Script" path="res://scripts/ray_2.gd" id="4_7wonj"]
+[ext_resource type="Script" path="res://scripts/ray_3.gd" id="5_hamao"]
+[ext_resource type="AudioStream" uid="uid://bpudfu0n6mbtj" path="res://sounds/sponge.wav" id="7_oul1h"]
+[ext_resource type="Script" path="res://scripts/ray_4.gd" id="8_m3d14"]
+
+[sub_resource type="Animation" id="Animation_6c23r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("image:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_gbina"]
+resource_name = "shriking"
+length = 0.2
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("image:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.85, 0.85), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0h62p"]
+_data = {
+"RESET": SubResource("Animation_6c23r"),
+"shriking": SubResource("Animation_gbina")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qnqnu"]
+size = Vector2(32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_85rbb"]
+radius = 5.38516
+
+[node name="sponge" type="CharacterBody2D" groups=["objet", "sponge"]]
+position = Vector2(752, 400)
+collision_layer = 7
+collision_mask = 7
+script = ExtResource("1_t60q1")
+
+[node name="image" type="Sprite2D" parent="."]
+texture = ExtResource("2_r2th3")
+
+[node name="scaling" type="AnimationPlayer" parent="image"]
+root_node = NodePath("../..")
+libraries = {
+"": SubResource("AnimationLibrary_0h62p")
+}
+
+[node name="shape" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("RectangleShape2D_qnqnu")
+debug_color = Color(0.38155, 0.603054, 0.321036, 0.42)
+
+[node name="ray" type="RayCast2D" parent="."]
+visible = false
+target_position = Vector2(32, 0)
+collision_mask = 7
+script = ExtResource("3_25vcs")
+
+[node name="ray2" type="RayCast2D" parent="."]
+visible = false
+position = Vector2(32, 0)
+target_position = Vector2(0, 32)
+collision_mask = 7
+script = ExtResource("4_7wonj")
+
+[node name="ray4" type="RayCast2D" parent="."]
+visible = false
+target_position = Vector2(32, 0)
+collision_mask = 32
+script = ExtResource("8_m3d14")
+
+[node name="collide" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_oul1h")
+
+[node name="point" type="Area2D" parent="."]
+visible = false
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="point"]
+shape = SubResource("CircleShape2D_85rbb")
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="shrink" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_oul1h")
+volume_db = 24.0
+pitch_scale = 1.5
+max_distance = 5000.0
+
+[node name="ray3" type="RayCast2D" parent="."]
+visible = false
+position = Vector2(32, 0)
+target_position = Vector2(32, 0)
+collision_mask = 7
+script = ExtResource("5_hamao")
+
+[connection signal="body_entered" from="point" to="." method="_on_point_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

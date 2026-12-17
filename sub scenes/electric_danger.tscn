@@ -1,0 +1,66 @@
+[gd_scene load_steps=12 format=3 uid="uid://bhowsa1v4qi70"]
+
+[ext_resource type="Texture2D" uid="uid://bn5gagjwc6ijs" path="res://images/electric danger/platform.png" id="1_6fk01"]
+[ext_resource type="Script" path="res://scripts/electric_danger.gd" id="1_y06br"]
+[ext_resource type="Texture2D" uid="uid://c04gy77se71a7" path="res://images/electric danger/electric/1.png" id="2_kxk4j"]
+[ext_resource type="Texture2D" uid="uid://dwku0ld6y5wm5" path="res://images/electric danger/electric/2.png" id="3_hmrui"]
+[ext_resource type="Texture2D" uid="uid://b4cwg772028xc" path="res://images/electric danger/electric/3.png" id="4_ey34p"]
+[ext_resource type="Texture2D" uid="uid://csuh4kfcmo7mx" path="res://images/electric danger/electric/4.png" id="5_afla6"]
+[ext_resource type="Texture2D" uid="uid://civ34x6ssiei4" path="res://images/electric danger/electric/5.png" id="6_iq7aq"]
+[ext_resource type="Texture2D" uid="uid://cisjis5nud8nl" path="res://images/electric danger/electric/6.png" id="7_txs1p"]
+[ext_resource type="Texture2D" uid="uid://dewquv78uugiy" path="res://images/electric danger/electric/7.png" id="8_6exg5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kryg1"]
+size = Vector2(32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fgib1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_kxk4j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hmrui")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ey34p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_afla6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_iq7aq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_txs1p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_6exg5")
+}],
+"loop": true,
+"name": &"electric",
+"speed": 20.0
+}]
+
+[node name="elecric" type="Area2D" groups=["electric"]]
+position = Vector2(496, 336)
+script = ExtResource("1_y06br")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_6fk01")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("RectangleShape2D_kryg1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.611765)
+z_index = 60
+z_as_relative = false
+sprite_frames = SubResource("SpriteFrames_fgib1")
+animation = &"electric"
+frame_progress = 0.582337
+
+[node name="electrocute" type="AudioStreamPlayer2D" parent="."]
+volume_db = 24.0

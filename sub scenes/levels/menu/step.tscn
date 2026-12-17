@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://dqyx8675gq8nc"]
+
+[ext_resource type="Texture2D" uid="uid://c0bolb7l15tpc" path="res://images/menu/plan of solution direction lvl.png" id="1_32d1k"]
+[ext_resource type="Texture2D" uid="uid://bnumb1cp4d7u1" path="res://images/menu/direction solution.png" id="2_ypbs5"]
+
+[node name="step" type="TextureRect"]
+offset_right = 50.0
+offset_bottom = 50.0
+pivot_offset = Vector2(25, 25)
+texture = ExtResource("1_32d1k")
+metadata/_edit_group_ = true
+
+[node name="ray" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 50.0
+offset_bottom = 50.0
+scale = Vector2(0.77, 0.77)
+pivot_offset = Vector2(25, 25)
+texture = ExtResource("2_ypbs5")

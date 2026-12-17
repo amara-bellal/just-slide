@@ -1,0 +1,94 @@
+[gd_scene load_steps=15 format=3 uid="uid://bjbt5p6borugb"]
+
+[ext_resource type="Script" path="res://scripts/motor.gd" id="1_7tosm"]
+[ext_resource type="Texture2D" uid="uid://dxn0k11v5fsqr" path="res://images/motor/1.png" id="2_tnlts"]
+[ext_resource type="Texture2D" uid="uid://boikfcs6p3i1d" path="res://images/motor/2.png" id="3_nq6lq"]
+[ext_resource type="Texture2D" uid="uid://li02b53idc2" path="res://images/motor/3.png" id="4_udbrw"]
+[ext_resource type="Texture2D" uid="uid://cm5pt688muv8l" path="res://images/motor/4.png" id="5_eq4tj"]
+[ext_resource type="Texture2D" uid="uid://bb01yj7tcuo0x" path="res://images/motor/5.png" id="6_u0xj1"]
+[ext_resource type="Texture2D" uid="uid://4cj3fmjwg3bs" path="res://images/motor/6.png" id="7_l7ffs"]
+[ext_resource type="Texture2D" uid="uid://dqownv633i7ty" path="res://images/motor/7.png" id="8_d6fgr"]
+[ext_resource type="Script" path="res://scripts/ray.gd" id="9_4nx7p"]
+[ext_resource type="Script" path="res://scripts/ray_2.gd" id="10_52b87"]
+[ext_resource type="Script" path="res://scripts/ray_3.gd" id="11_pexpl"]
+[ext_resource type="Script" path="res://scripts/ray_4.gd" id="12_wihrt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ufyk2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tnlts")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_nq6lq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_udbrw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_eq4tj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_u0xj1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_l7ffs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_d6fgr")
+}],
+"loop": true,
+"name": &"motor",
+"speed": 40.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jb1x8"]
+size = Vector2(22, 22)
+
+[node name="motor" type="Area2D" groups=["motor"]]
+position = Vector2(463, 284)
+collision_layer = 255
+collision_mask = 255
+script = ExtResource("1_7tosm")
+metadata/_edit_group_ = true
+
+[node name="motor motion" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ufyk2")
+animation = &"motor"
+frame = 6
+frame_progress = 1.0
+
+[node name="area" type="CollisionShape2D" parent="."]
+visible = false
+scale = Vector2(0.75, 0.75)
+shape = SubResource("RectangleShape2D_jb1x8")
+
+[node name="motor" type="AudioStreamPlayer2D" parent="."]
+
+[node name="ray" type="RayCast2D" parent="."]
+visible = false
+target_position = Vector2(32, 0)
+collision_mask = 15
+script = ExtResource("9_4nx7p")
+
+[node name="ray2" type="RayCast2D" parent="."]
+visible = false
+position = Vector2(32, 0)
+target_position = Vector2(0, 32)
+collision_mask = 15
+script = ExtResource("10_52b87")
+
+[node name="ray4" type="RayCast2D" parent="."]
+visible = false
+target_position = Vector2(32, 0)
+collision_mask = 32
+script = ExtResource("12_wihrt")
+
+[node name="ray3" type="RayCast2D" parent="."]
+visible = false
+position = Vector2(32, 0)
+target_position = Vector2(32, 0)
+collision_mask = 7
+script = ExtResource("11_pexpl")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://kq85b7tddi31"]
+
+[ext_resource type="Texture2D" uid="uid://d00bt8y24fyrv" path="res://images/fire/points fire/points.png" id="1_n3t2q"]
+[ext_resource type="Script" path="res://scripts/points.gd" id="2_86kh4"]
+
+[node name="Sprite2D" type="Sprite2D"]
+z_index = 80
+texture_filter = 2
+texture = ExtResource("1_n3t2q")
+script = ExtResource("2_86kh4")

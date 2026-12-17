@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://3ercpy6twe4a"]
+
+[ext_resource type="Texture2D" uid="uid://clpbhw886dfft" path="res://images/particales/star.png" id="1_4hqen"]
+[ext_resource type="Script" path="res://scripts/points.gd" id="2_0bw7m"]
+
+[node name="point star" type="Sprite2D" groups=["star point"]]
+texture = ExtResource("1_4hqen")
+script = ExtResource("2_0bw7m")
